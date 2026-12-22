@@ -1,0 +1,33 @@
+# Direcciones de archivos del sitio anterior que ya no existen: van al inicio.
+# https://developers.cloudflare.com/pages/configuration/redirects/
+#
+# Están aquí por una razón concreta. Cloudflare Pages guarda cerca de una semana
+# los archivos de publicaciones anteriores y los sigue entregando en su
+# dirección directa aunque ya no sean parte del sitio. Una redirección se
+# resuelve antes que esa copia, así que la dirección deja de responder al tiro.
+#
+# Ojo: una redirección le gana a un archivo con el mismo nombre. Si algún día
+# se vuelve a usar una de estas direcciones, hay que borrar su línea.
+
+/sobremi.webp / 301
+/header.webp / 301
+/logo.webp / 301
+/problema.webp / 301
+/Desarrollo.webp / 301
+/Sistemas.webp / 301
+/consultoria.webp / 301
+
+/proyectos/aguitasabor.webp / 301
+/proyectos/login-admin.webp / 301
+/proyectos/proyecto1.webp / 301
+/proyectos/proyecto2.webp / 301
+/proyectos/proyecto3.webp / 301
+/proyectos/reserva-public.webp / 301
+
+/stacks/Next.js.svg / 301
+/stacks/Node.js.svg / 301
+/stacks/PostgresSQL.svg / 301
+/stacks/Python.svg / 301
+/stacks/React.svg / 301
+/stacks/Tailwind%20CSS.svg / 301
+/stacks/TypeScript.svg / 301
