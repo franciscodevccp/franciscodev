@@ -1,8 +1,19 @@
-# Security Headers para Cloudflare Pages
+# Encabezados que Cloudflare Pages agrega a las respuestas del sitio.
+# https://developers.cloudflare.com/pages/configuration/headers/
+
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  X-XSS-Protection: 1; mode=block
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://wa.me; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
+
+# Archivos con huella en el nombre: si su contenido cambia, cambia su
+# dirección, así que el navegador puede guardarlos un año sin volver a pedirlos.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# La copia del sitio en pages.dev no debe aparecer en los buscadores.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex

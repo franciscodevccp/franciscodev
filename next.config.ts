@@ -8,6 +8,13 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+
+  // Página 404 propia (app/global-not-found.tsx). Hace falta activarla porque
+  // el sitio tiene dos layouts raíz (es y en) y ninguno envuelve una dirección
+  // que no existe.
+  experimental: {
+    globalNotFound: true,
+  },
 };
 
 export default nextConfig;

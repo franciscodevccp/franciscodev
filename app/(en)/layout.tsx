@@ -4,19 +4,22 @@
  * App Router eso solo se puede cambiar con un layout raíz por grupo de rutas.
  */
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "../globals.css";
+import "../diseno.css";
+import { clasesFuentes } from "../fuentes";
+import { URL_SITIO } from "@/lib/contacto";
+import { IMAGEN_COMPARTIR, datosNegocio } from "@/lib/buscadores";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+// Título y descripción: lo que se lee en el resultado de Google. Los de
+// openGraph y twitter van bajo la imagen cuando alguien comparte el enlace.
+const descripcionCompartir =
+  "Online stores, booking systems, and admin panels. See the mockup and a fixed quote before you decide.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://franciscodev.cl'),
-  title: "Francisco Dev | Custom Software for Growing Businesses",
-  description: "I turn manual chaos into digital control: online stores, admin systems, and custom software for businesses across the Americas. 100% remote, async-first.",
-  keywords: ["custom software", "online store", "admin system", "ERP", "web and mobile apps", "remote software development", "US", "Latin America"],
+  metadataBase: new URL(URL_SITIO),
+  title: "Custom software for growing businesses | Francisco Dev",
+  description:
+    "I build online stores, booking systems, and admin panels for businesses that have outgrown the spreadsheet. See the mockup and a fixed quote before you decide.",
   authors: [{ name: "Francisco Dev" }],
   alternates: {
     canonical: '/en',
@@ -27,36 +30,25 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Francisco Dev | From Manual Chaos to Digital Control",
-    description: "Online stores, admin systems, and custom software for businesses across the US and Latin America.",
-    url: 'https://franciscodev.cl/en',
+    title: "Francisco Dev | Custom software for growing businesses",
+    description: descripcionCompartir,
+    url: `${URL_SITIO}/en`,
     siteName: 'Francisco Dev',
     type: "website",
     locale: "en_US",
+    alternateLocale: ["es_CL"],
+    images: [IMAGEN_COMPARTIR.en],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Francisco Dev | Custom Software for Growing Businesses',
-    description: 'Online stores, admin systems, and custom software for businesses across the US and Latin America.',
+    title: "Francisco Dev | Custom software for growing businesses",
+    description: descripcionCompartir,
+    images: [{ url: IMAGEN_COMPARTIR.en.url, alt: IMAGEN_COMPARTIR.en.alt }],
   },
 };
 
-// Schema.org JSON-LD para SEO (versión en inglés)
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Francisco Dev',
-  description: 'Tech consulting and custom software development for businesses.',
-  url: 'https://franciscodev.cl/en',
-  telephone: '+56985541349',
-  address: {
-    '@type': 'PostalAddress',
-    addressCountry: 'CL',
-  },
-  areaServed: ['United States', 'Latin America', 'Chile'],
-  serviceType: ['Online stores', 'Admin systems and ERP', 'Web and mobile apps', 'Custom software'],
-  priceRange: '$$',
-};
+// Datos estructurados (schema.org) del negocio, en inglés
+const jsonLd = datosNegocio("en");
 
 export default function EnLayout({
   children,
@@ -64,14 +56,14 @@ export default function EnLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className={clasesFuentes}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className="antialiased">
         {children}
       </body>
     </html>

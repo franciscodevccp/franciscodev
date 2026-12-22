@@ -1,0 +1,2529 @@
+/* =====================================================================
+   DISEÑO DEL SITIO
+   CSS puro, sin directivas de Tailwind (de Tailwind solo viene la hoja de
+   base, en globals.css).
+   Colores: salen del logo (azul del trazo, navy del ícono) más el amarillo
+   de nota adhesiva, que queda reservado para la acción principal.
+   ===================================================================== */
+
+:root {
+  --tinta: #0e1932;
+  --azul: #0080f8;
+  --azul-texto: #005fcc; /* el azul del logo oscurecido: texto pequeño con contraste AA */
+  --nota: #ffd84a;
+  --nota-fuerte: #f4c81f;
+  --niebla: #eef4fb;
+  --linea: #d3dcea;
+  --gris: #4d5b78;
+  --fuente: var(--fuente-archivo), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body {
+  background: #fff;
+  color: var(--tinta);
+  font-family: var(--fuente);
+}
+
+/* Al seguir un enlace a una sección, la página se desliza hasta ella; salta
+   directo si la persona pidió menos movimiento en su sistema. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+/* Títulos: Archivo en su ancho expandido */
+.titular {
+  font-family: var(--fuente);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  color: var(--tinta);
+}
+
+/* Botón principal. La esquina cortada repite los ángulos del trazo del logo;
+   se dibuja con el fondo (no con clip-path) para no recortar el foco. */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.85rem 1.5rem;
+  font-family: var(--fuente);
+  font-stretch: 108%;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.1;
+  color: var(--tinta);
+  text-decoration: none;
+  background: linear-gradient(225deg, transparent 0.7rem, var(--nota) calc(0.7rem + 0.5px));
+}
+
+.boton:hover {
+  background: linear-gradient(225deg, transparent 0.7rem, var(--nota-fuerte) calc(0.7rem + 0.5px));
+}
+
+.boton--compacto {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+}
+
+.enlace {
+  font-family: var(--fuente);
+  font-weight: 650;
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--azul);
+}
+
+.enlace:hover {
+  color: var(--azul-texto);
+}
+
+/* Enlace que sale del sitio: lleva una flecha en diagonal */
+.enlace--externo svg {
+  display: inline-block;
+  margin-left: 0.15em;
+  vertical-align: -0.2em;
+}
+
+/* Texto que solo leen los lectores de pantalla */
+.solo-lectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Enlace para saltar la barra superior. Queda fuera de la pantalla hasta que
+   recibe el foco del teclado; entonces aparece sobre la barra. */
+.saltar {
+  position: fixed;
+  top: 0.6rem;
+  left: 0.6rem;
+  z-index: 200;
+  padding: 0.9rem 1.4rem 0.9rem 1.1rem;
+  font-family: var(--fuente);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  text-decoration: none;
+  background: linear-gradient(225deg, transparent 0.6rem, var(--tinta) calc(0.6rem + 0.5px));
+  transform: translateY(-250%);
+}
+
+.saltar:focus {
+  transform: none;
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* Destino del salto: recibe el foco, pero no es un control y no lleva marco */
+#contenido {
+  /* El alto de la barra superior con su línea: al saltar, la página no se mueve */
+  scroll-margin-top: calc(4.25rem + 1px);
+}
+
+#contenido:focus {
+  outline: none;
+}
+
+.encabezado :focus-visible,
+.portada :focus-visible,
+.caso-portada :focus-visible,
+.seccion :focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+/* ---------- Barra superior ---------- */
+
+.encabezado {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--linea);
+  font-family: var(--fuente);
+  color: var(--tinta);
+}
+
+.encabezado__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+}
+
+.encabezado__marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-stretch: 118%;
+  font-weight: 750;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+}
+
+.encabezado__marca img {
+  border-radius: 50%;
+}
+
+.encabezado__nav {
+  display: none;
+  gap: 2.25rem;
+  font-weight: 550;
+}
+
+.encabezado__nav a {
+  padding-block: 0.5rem;
+  color: var(--tinta);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.encabezado__nav a:hover {
+  border-bottom-color: var(--azul);
+}
+
+.encabezado__acciones {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2vw, 1.25rem);
+}
+
+.encabezado__idiomas {
+  display: flex;
+  align-items: center;
+  font-weight: 650;
+  font-size: 0.95rem;
+}
+
+.encabezado__idiomas a {
+  padding: 0.6rem 0.5rem;
+  color: var(--gris);
+  text-decoration: none;
+}
+
+.encabezado__idiomas a[aria-current="page"] {
+  color: var(--tinta);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--azul);
+}
+
+@media (min-width: 62rem) {
+  .encabezado__nav {
+    display: flex;
+  }
+}
+
+/* En celular el botón queda solo con el ícono (44 px, cómodo para el dedo) */
+@media (max-width: 39.99rem) {
+  .encabezado__cta-texto {
+    display: none;
+  }
+
+  .encabezado .boton--compacto {
+    width: 2.75rem;
+    padding: 0;
+  }
+
+  .encabezado__marca {
+    font-size: 1rem;
+  }
+}
+
+/* Celulares muy angostos (320 px): se aprieta todo un poco para que el
+   nombre no choque con el cambio de idioma */
+@media (max-width: 22.49rem) {
+  .encabezado__fila {
+    gap: 0.5rem;
+  }
+
+  .encabezado__marca {
+    gap: 0.45rem;
+    font-size: 0.9375rem;
+    font-stretch: 108%;
+  }
+
+  .encabezado__marca img {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .encabezado__acciones {
+    gap: 0.25rem;
+  }
+
+  .encabezado__idiomas a {
+    padding-inline: 0.35rem;
+  }
+
+  .boton {
+    padding-inline: 1rem;
+    font-size: 1rem;
+  }
+}
+
+/* La barra queda fija arriba: al saltar a una sección se deja ese espacio
+   para que el título no quede escondido debajo */
+main [id] {
+  scroll-margin-top: 5rem;
+}
+
+/* ---------- Portada ----------
+   Dos bloques: el texto (titular, bajada y acciones) y la mesa. En pantallas
+   anchas van lado a lado y centrados entre sí; en angostas, uno sobre otro. */
+
+.portada {
+  background: #fff;
+  color: var(--tinta);
+  font-family: var(--fuente);
+  /* Abajo va poco: la sección que sigue ya trae su propio espacio */
+  padding-block: clamp(3rem, 7.5vw, 5.5rem) clamp(1rem, 3vw, 3rem);
+}
+
+.portada__rejilla {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 3.5rem);
+}
+
+/* Lado a lado. La mesa se queda con más de la mitad: su tabla de tres
+   columnas necesita unos 32rem para que cada dato quepa sin apretarse. */
+@media (min-width: 64rem) {
+  .portada__rejilla {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
+/* Con más ancho, el texto recupera columna y los bloques se separan */
+@media (min-width: 75rem) {
+  .portada__rejilla {
+    grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+    gap: clamp(3rem, 5vw, 4.5rem);
+  }
+}
+
+/* El titular mide su columna (unidades cqw). --ajuste-titular es el tamaño
+   con que la línea digital la llena; --ajuste-mano, el de la manuscrita.
+   Ninguna pasa de 4rem: el titular acompaña al texto, no lo tapa. */
+.portada__texto {
+  container-type: inline-size;
+}
+
+.portada__titular {
+  margin: 0;
+  font-size: min(calc(var(--ajuste-titular, 10) * 1cqw), 4rem);
+}
+
+.portada__linea {
+  display: block;
+  white-space: nowrap;
+}
+
+/* "Del caos manual": escrito con lápiz, como los papeles de la mesa.
+   Ocupa el 80% del ancho de la otra línea y va apenas inclinado. */
+.portada__linea--mano {
+  width: fit-content;
+  margin-bottom: 0.22em;
+  color: #1b3a9c;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  font-size: min(
+    calc(0.8 * var(--ajuste-mano, 12) * 1cqw),
+    calc(3.2rem * var(--ajuste-mano, 12) / var(--ajuste-titular, 10))
+  );
+  font-stretch: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+}
+
+/* Celular: "al control digital." pasa a dos líneas para poder crecer, y la
+   línea manuscrita ocupa casi todo el ancho. Se decide por el ancho de la
+   pantalla y no de la columna: en escritorio la columna también es angosta. */
+@media (max-width: 30rem) {
+  .portada__titular {
+    font-size: min(calc(var(--ajuste-titular-movil, 14) * 1cqw), 4rem);
+  }
+
+  .portada__linea--mano {
+    font-size: calc(0.9 * var(--ajuste-mano, 12) * 1cqw);
+  }
+
+  .portada__linea--sistema span {
+    display: block;
+  }
+}
+
+.portada__entrada {
+  max-width: 34rem;
+  margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.portada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Lo que la persona recibe sin pagar: acompaña al botón, en chico */
+.portada__promesa {
+  margin: 1rem 0 0;
+  color: var(--gris);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ---------- Mesa: de papeles sueltos a filas de un sistema ----------
+   Cinco pendientes. En la vista "manual" cada uno es un papel tirado sobre
+   la mesa; en la vista "digital", una fila de la misma tabla. Cada papel es
+   un solo elemento que viaja de su lugar a su fila mientras sus dos caras
+   (papel y fila) se relevan. La vista la decide data-vista en .mesa. */
+
+.mesa {
+  container: mesa / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "tablero tablero"
+    "pie vistas";
+  align-items: center;
+  gap: 0.875rem 1rem;
+  min-width: 0;
+  margin: 0;
+}
+
+.mesa__tablero {
+  --alto-cabecera: 2.5rem;
+  --alto-fila: 3.75rem;
+  /* Tamaño de los papeles: en mesas angostas se achican todos por igual */
+  --escala: 1;
+  --curva: cubic-bezier(0.3, 0.75, 0.15, 1);
+  grid-area: tablero;
+  position: relative;
+  /* Contenedor con alto y ancho conocidos: las filas miden 100cqw */
+  container-type: size;
+  box-sizing: content-box;
+  height: calc(var(--alto-cabecera) + 5 * var(--alto-fila));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: var(--niebla);
+  border: 1px solid var(--niebla);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.mesa[data-vista="digital"] .mesa__tablero {
+  background-color: #fff;
+  border-color: var(--linea);
+}
+
+/* Columnas compartidas por la cabecera y las filas, para que calcen */
+.mesa__cabecera,
+.papel__digital {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr) 10.75rem;
+  align-items: center;
+  column-gap: 1rem;
+  padding-inline: 1rem;
+}
+
+.mesa__cabecera {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--alto-cabecera);
+  background: var(--niebla);
+  border-bottom: 1px solid var(--linea);
+  color: var(--gris);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.mesa[data-vista="digital"] .mesa__cabecera {
+  opacity: 1;
+  transition: opacity 0.4s ease 0.45s;
+}
+
+/* El elemento que viaja. Como papel: tamaño propio (--w y --h, en rem),
+   lugar (--px y --py: fracción del espacio libre de la mesa) y giro.
+   Como fila: ancho completo, en la posición --i de la tabla. */
+.papel {
+  --ancho: calc(var(--w) * var(--escala) * 1rem);
+  --alto: calc(var(--h) * var(--escala) * 1rem);
+  --retardo: calc(var(--i) * 70ms);
+  position: absolute;
+  z-index: var(--z);
+  left: calc((100% - var(--ancho)) * var(--px));
+  top: calc((100% - var(--alto)) * var(--py));
+  width: var(--ancho);
+  height: var(--alto);
+  rotate: var(--giro);
+  filter: drop-shadow(0 0.3rem 0.45rem rgb(14 25 50 / 0.2));
+  transition-property: left, top, width, height, rotate, filter;
+  transition-duration: 0.8s;
+  transition-timing-function: var(--curva);
+  transition-delay: var(--retardo);
+}
+
+.mesa[data-vista="digital"] .papel {
+  left: 0;
+  top: calc(var(--alto-cabecera) + var(--i) * var(--alto-fila));
+  width: 100%;
+  height: var(--alto-fila);
+  rotate: 0deg;
+  filter: drop-shadow(0 0 0 rgb(14 25 50 / 0));
+}
+
+.papel--nota        { --i: 0; --w: 10;   --h: 9.2; --px: 0.03; --py: 0.12; --giro: -6deg;   --z: 3; }
+.papel--planilla    { --i: 1; --w: 13.5; --h: 7.9; --px: 0.42; --py: 0.04; --giro: 2.5deg;  --z: 1; }
+.papel--mensaje     { --i: 2; --w: 14;   --h: 6.3; --px: 0.98; --py: 0.14; --giro: 3deg;    --z: 2; }
+.papel--comprobante { --i: 3; --w: 8.6;  --h: 11.8; --px: 0.72; --py: 0.9;  --giro: 5deg;    --z: 4; }
+.papel--agenda      { --i: 4; --w: 13;   --h: 8.2; --px: 0.2;  --py: 0.94; --giro: -3.5deg; --z: 2; }
+
+/* Recorta las caras mientras el elemento cambia de tamaño */
+.papel__recorte {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: transparent;
+  transition: background-color 0.3s ease calc(var(--retardo) + 0.1s);
+}
+
+.mesa[data-vista="digital"] .papel__recorte {
+  background-color: #fff;
+}
+
+/* Las dos caras. La que sale se apaga primero; la que entra aparece después.
+   visibility las saca también de los lectores de pantalla. */
+.papel__cara {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease var(--retardo), visibility 0s linear calc(var(--retardo) + 0.3s);
+}
+
+.mesa[data-vista="manual"] .papel__manual,
+.mesa[data-vista="digital"] .papel__digital {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease calc(var(--retardo) + 0.2s), visibility 0s linear var(--retardo);
+}
+
+/* Cada cara conserva su tamaño final aunque el elemento vaya a medio
+   camino: así el texto no se reacomoda durante el viaje. */
+.papel__manual {
+  width: var(--ancho);
+  height: var(--alto);
+  overflow: hidden;
+  font-size: calc(var(--escala) * 1rem);
+}
+
+.papel__digital {
+  width: 100cqw;
+  height: var(--alto-fila);
+  background: #fff;
+  border-bottom: 1px solid var(--linea);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.papel--agenda .papel__digital {
+  border-bottom: 0;
+}
+
+.fila__tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--gris);
+  font-weight: 600;
+}
+
+.fila__detalle {
+  font-weight: 550;
+  text-wrap: balance;
+}
+
+.fila__estado {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.6rem 0.3rem 0.5rem;
+  background: #e3f3ea;
+  border-radius: 0.25rem;
+  color: #0b6b43;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+/* --- Papel 1: nota adhesiva, escrita a mano --- */
+.nota {
+  padding: 1.05em 0.85em 0.8em;
+  background: linear-gradient(#f6cd36, var(--nota) 1.6em);
+  color: #1b3a9c;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  font-size: calc(var(--escala) * 1.3rem);
+  line-height: 1.18;
+}
+
+.nota p {
+  margin: 0;
+}
+
+/* --- Papel 2: planilla con una fórmula rota --- */
+.planilla {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #b9c6da;
+  font-size: max(0.625rem, calc(var(--escala) * 0.8rem));
+  line-height: 1.2;
+}
+
+.planilla__archivo {
+  padding: 0.35em 0.6em;
+  background: #dde6f2;
+  color: var(--gris);
+  font-size: 0.9em;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.planilla__celdas {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+}
+
+.planilla__celdas span {
+  display: flex;
+  align-items: center;
+  padding-inline: 0.6em;
+  border-top: 1px solid #d3dcea;
+  font-variant-numeric: tabular-nums;
+}
+
+.planilla__celdas span:nth-child(odd) {
+  border-right: 1px solid #d3dcea;
+}
+
+.planilla__celdas .planilla__titulo {
+  background: #f1f5fa;
+  color: var(--gris);
+  font-weight: 600;
+}
+
+.planilla__celdas .planilla__error {
+  background: #fdeceb;
+  color: #b3261e;
+  font-weight: 700;
+}
+
+/* --- Papel 3: aviso de un mensaje que nadie respondió --- */
+.mensaje {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3em;
+  padding: 0.7em 0.9em;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-radius: 0.9em;
+  font-size: calc(var(--escala) * 0.9rem);
+  line-height: 1.25;
+}
+
+.mensaje__arriba {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-size: 0.86em;
+}
+
+/* Logo de WhatsApp como se ve en un aviso del teléfono: su verde, glifo blanco */
+.mensaje__app {
+  display: grid;
+  place-items: center;
+  width: 1.75em;
+  height: 1.75em;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+}
+
+.mensaje__app svg {
+  width: 1.15em;
+  height: 1.15em;
+}
+
+.mensaje__hora {
+  margin-left: auto;
+  color: var(--gris);
+}
+
+.mensaje p {
+  margin: 0;
+  font-weight: 550;
+}
+
+.mensaje__pendiente {
+  color: #b3261e;
+  font-size: 0.82em;
+  font-weight: 700;
+}
+
+/* --- Papel 4: comprobante de transferencia, en papel térmico --- */
+.comprobante {
+  --diente: 0.4em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.9em 0.6em 1.2em;
+  background: #fcfcfa;
+  /* Borde inferior cortado en dientes, como salido de la impresora */
+  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--diente)) 100%;
+  color: #2a3550;
+  font-size: max(0.625rem, calc(var(--escala) * 0.78rem));
+  font-stretch: 72%;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.comprobante b {
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.comprobante__monto {
+  align-self: stretch;
+  margin-block: 0.25em;
+  padding-block: 0.3em;
+  border-block: 1px dashed #8d99b0;
+  font-size: 1.7em;
+  font-stretch: 85%;
+  font-weight: 700;
+}
+
+.comprobante__apunte {
+  rotate: -7deg;
+  color: #c0281f;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  font-size: 1.9em;
+  font-stretch: 100%;
+  letter-spacing: 0;
+}
+
+/* --- Papel 5: hoja de agenda con dos reservas para la misma cabaña --- */
+.agenda {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--linea);
+  color: #1b3a9c;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  font-size: calc(var(--escala) * 1.2rem);
+}
+
+.agenda__dia {
+  padding: 0.4em 0.8em;
+  background: var(--tinta);
+  color: #fff;
+  font-family: var(--fuente);
+  font-size: 0.68em;
+  font-weight: 700;
+}
+
+.agenda p {
+  height: 1.7em;
+  margin: 0;
+  padding-inline: 0.6em;
+  border-bottom: 1px solid #d3dcea;
+  line-height: 1.9em;
+  white-space: nowrap;
+}
+
+/* La segunda reserva, anotada encima con otro lápiz */
+.agenda .agenda__choque {
+  width: fit-content;
+  rotate: -3deg;
+  translate: 1.1em -0.5em;
+  border-bottom: 0;
+  color: #c0281f;
+}
+
+.agenda::after {
+  content: "";
+  flex: 1;
+  background: repeating-linear-gradient(transparent 0 calc(1.7em - 1px), #d3dcea calc(1.7em - 1px) 1.7em);
+}
+
+/* --- Botones de vista y pie --- */
+.mesa__vistas {
+  grid-area: vistas;
+  display: inline-flex;
+}
+
+.mesa__vistas button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
+  background: #fff;
+  border: 1.5px solid var(--tinta);
+  color: var(--tinta);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-stretch: 108%;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.mesa__vistas button + button {
+  border-left: 0;
+}
+
+.mesa__vistas button:hover {
+  background: var(--niebla);
+}
+
+.mesa__vistas button[aria-pressed="true"] {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.mesa__pie {
+  grid-area: pie;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Mesa mediana (dos columnas en un notebook chico): papeles algo más chicos
+   para que no se tapen entre sí */
+@container mesa (max-width: 36rem) {
+  .mesa__tablero {
+    --escala: 0.88;
+  }
+}
+
+/* Mesa angosta (celular): las filas pasan a dos renglones y sin cabecera,
+   y los papeles se achican. */
+@container mesa (max-width: 30rem) {
+  .mesa__tablero {
+    --alto-cabecera: 0rem;
+    --alto-fila: 4.75rem;
+    --escala: 0.8;
+  }
+
+  .mesa__cabecera {
+    display: none;
+  }
+
+  .papel__digital {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "tipo estado"
+      "detalle detalle";
+    align-content: center;
+    row-gap: 0.3rem;
+    padding-inline: 0.85rem;
+  }
+
+  .fila__tipo {
+    grid-area: tipo;
+  }
+
+  .fila__detalle {
+    grid-area: detalle;
+  }
+
+  .fila__estado {
+    grid-area: estado;
+  }
+
+  .papel--nota        { --px: 0.04; --py: 0.1; }
+  .papel--planilla    { --px: 0.96; --py: 0.02; }
+  .papel--mensaje     { --px: 0.85; --py: 0.42; }
+  .papel--comprobante { --px: 0.05; --py: 0.96; }
+  .papel--agenda      { --px: 0.96; --py: 0.97; }
+}
+
+/* Celulares muy angostos */
+@container mesa (max-width: 19rem) {
+  .mesa__tablero {
+    --escala: 0.74;
+  }
+
+  /* El comprobante tiene la letra más chica: no se achica tanto como el resto */
+  .papel--comprobante {
+    --w: 9.4;
+    --h: 13.4;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .mesa {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "tablero"
+      "pie"
+      "vistas";
+    justify-items: start;
+  }
+
+  .mesa__tablero {
+    justify-self: stretch;
+  }
+}
+
+/* Con "reducir movimiento" la mesa cambia de vista sin animación */
+@media (prefers-reduced-motion: reduce) {
+  .mesa__tablero,
+  .mesa__cabecera,
+  .mesa[data-vista] .mesa__cabecera,
+  .papel,
+  .papel__recorte,
+  .papel__cara,
+  .mesa[data-vista] .papel__cara {
+    transition: none;
+  }
+}
+
+/* ---------- Secciones: base común ----------
+   Todas van sobre blanco. Entre dos secciones seguidas solo queda el
+   espacio inferior de la primera; el título grande hace de separador. */
+
+.seccion {
+  padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  background: #fff;
+  color: var(--tinta);
+  font-family: var(--fuente);
+}
+
+.seccion + .seccion {
+  padding-top: 0;
+}
+
+/* Al llegar por el menú, el título queda despejado de la barra fija */
+main .seccion {
+  scroll-margin-top: 7rem;
+}
+
+/* Lista con viñetas: un cuadrado con la esquina cortada, como el botón y el logo */
+.puntos {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.puntos li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.45;
+}
+
+.puntos li::before {
+  content: "";
+  position: absolute;
+  top: 0.45em;
+  left: 0;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--azul);
+  clip-path: polygon(0 0, 60% 0, 100% 40%, 100% 100%, 0 100%);
+}
+
+/* Enlace a WhatsApp, con su logo en verde */
+.enlace--whatsapp svg {
+  display: inline-block;
+  margin-right: 0.45em;
+  vertical-align: -0.22em;
+  color: #25d366;
+}
+
+/* ---------- Cabecera común de las secciones ---------- */
+
+.seccion__cabeza {
+  max-width: 42rem;
+}
+
+.seccion__titulo {
+  margin: 0;
+  font-size: clamp(2.25rem, 1.5rem + 3.4vw, 4rem);
+}
+
+.seccion__entrada {
+  margin: 1rem 0 0;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+}
+
+/* ---------- Estado de un proyecto ----------
+   Verde: en uso por el cliente. Azul: entregado. Gris: demo o trabajo de
+   estudio. El punto lleno o vacío repite la diferencia sin depender del color. */
+
+.estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.25rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.estado::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.estado--en-uso,
+.estado--sin-costo {
+  background: #e3f3ea;
+  color: #0b6b43;
+}
+
+.estado--entregado {
+  background: #e4effd;
+  color: #0055b8;
+}
+
+.estado--muestra {
+  background: #eceff5;
+  color: #3d4a66;
+}
+
+.estado--muestra::before {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+/* ---------- Proyectos ---------- */
+
+/* Ficha: capturas y texto lado a lado; debajo, los datos en una tabla breve */
+.ficha {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.ficha + .ficha {
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+
+/* Lado a lado, el panel de capturas toma el alto del texto y centra las
+   capturas, para que no quede un hueco cuando el texto es más largo. */
+@media (min-width: 60rem) {
+  .ficha {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 2.25rem 3.5rem;
+  }
+
+  .ficha__capturas {
+    align-content: center;
+  }
+}
+
+/* Las dos capturas comparten una grilla de 12: la de celular va delante,
+   sobre la esquina inferior derecha de la de escritorio. */
+.ficha__capturas {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--niebla);
+}
+
+.ficha__escritorio,
+.ficha__movil {
+  grid-row: 1;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid var(--linea);
+}
+
+.ficha__escritorio {
+  grid-column: 1 / 12;
+}
+
+.ficha__movil {
+  z-index: 1;
+  grid-column: 10 / 13;
+  aspect-ratio: 9 / 17;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.6rem 1.4rem rgb(14 25 50 / 0.2);
+}
+
+.ficha__nombre {
+  margin: 0;
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.ficha__tipo {
+  margin: 0.4rem 0 0;
+  color: var(--gris);
+  font-weight: 550;
+}
+
+.ficha__resumen {
+  max-width: 40rem;
+  margin: 1.1rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.ficha__puntos {
+  max-width: 38rem;
+  margin-top: 1rem;
+}
+
+.ficha__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Datos de la ficha. En pantallas angostas, un renglón por dato; en anchas,
+   una tabla de una fila con los nombres arriba, igual que el registro. */
+.ficha__datos {
+  margin: 0;
+  border: 1px solid var(--linea);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.ficha__datos div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+}
+
+.ficha__datos div + div {
+  border-top: 1px solid var(--linea);
+}
+
+.ficha__datos dt {
+  color: var(--gris);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.ficha__datos dd {
+  margin: 0;
+}
+
+@media (min-width: 60rem) {
+  .ficha__datos {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 5fr) minmax(0, 6fr) minmax(0, 7fr);
+  }
+
+  .ficha__datos div {
+    display: block;
+    padding: 0;
+  }
+
+  .ficha__datos div + div {
+    border-top: 0;
+  }
+
+  .ficha__datos dt {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 1.25rem;
+    border-bottom: 1px solid var(--linea);
+    background: var(--niebla);
+  }
+
+  .ficha__datos dd {
+    padding: 0.85rem 1.25rem;
+  }
+}
+
+/* Registro: el resto de los destacados, en filas */
+.proyectos__subtitulo {
+  margin: clamp(3.5rem, 8vw, 5.5rem) 0 0;
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.registro {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  border: 1px solid var(--linea);
+  list-style: none;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.registro__cabecera {
+  display: none;
+}
+
+/* En celular cada fila va apilada: nombre, estado, qué hace y tamaño */
+.registro__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "proyecto"
+    "estado"
+    "resumen"
+    "tamano";
+  align-items: start;
+  gap: 0.6rem 1rem;
+  padding: 1.1rem 1rem;
+}
+
+.registro__fila + .registro__fila {
+  border-top: 1px solid var(--linea);
+}
+
+.registro__proyecto {
+  grid-area: proyecto;
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+}
+
+.registro__nombre {
+  font-size: 1.0625rem;
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.registro__rubro {
+  color: var(--gris);
+  font-size: 0.875rem;
+}
+
+.registro__resumen {
+  grid-area: resumen;
+}
+
+.registro__resumen p {
+  max-width: 40rem;
+  margin: 0;
+}
+
+.registro__resumen .enlace {
+  display: inline-block;
+  margin-top: 0.5rem;
+}
+
+.registro__estado {
+  grid-area: estado;
+}
+
+.registro__tamano {
+  grid-area: tamano;
+  color: var(--gris);
+}
+
+/* Con algo más de ancho, el estado sube a la derecha del nombre */
+@media (min-width: 36rem) {
+  .registro__fila {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "proyecto estado"
+      "resumen resumen"
+      "tamano tamano";
+  }
+}
+
+@media (min-width: 60rem) {
+  .registro__cabecera,
+  .registro__fila {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) 12.5rem minmax(0, 3fr);
+    grid-template-areas: "proyecto resumen estado tamano";
+    gap: 1.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .registro__cabecera {
+    align-items: center;
+    min-height: 2.5rem;
+    background: var(--niebla);
+    color: var(--gris);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .registro__cabecera + .registro__fila {
+    border-top: 1px solid var(--linea);
+  }
+}
+
+/* ---------- Servicios ----------
+   Tres filas. Cada una parte de cómo se trabaja hoy (manuscrito, como los
+   papeles de la portada) y sigue con el sistema que lo ordena. */
+
+.servicios__lista {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  border-top: 2px solid var(--tinta);
+  list-style: none;
+}
+
+.servicios__cabecera {
+  display: none;
+}
+
+.servicio {
+  display: grid;
+  gap: 1.25rem;
+  padding-block: clamp(1.75rem, 4vw, 2.75rem);
+  border-bottom: 1px solid var(--linea);
+}
+
+/* La frase de "hoy": letra manuscrita en azul de lápiz, apenas inclinada */
+.servicio__hoy {
+  max-width: 21rem;
+  margin: 0;
+  color: #1b3a9c;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  line-height: 1.2;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+
+.servicio__nombre {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 1.875rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.servicio__descripcion {
+  max-width: 34rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.servicio__ejemplo {
+  margin: 1rem 0 0;
+  color: var(--gris);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.servicio__ejemplo span {
+  font-weight: 600;
+}
+
+.servicio__consultar {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.servicios__rubros {
+  max-width: 44rem;
+  margin: 1.5rem 0 0;
+  color: var(--gris);
+  line-height: 1.5;
+}
+
+/* Dos columnas: la frase de hoy a la izquierda, el sistema a la derecha */
+@media (min-width: 46rem) {
+  .servicios__lista {
+    border-top: 0;
+  }
+
+  .servicios__cabecera,
+  .servicio {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  .servicios__cabecera {
+    padding-bottom: 0.65rem;
+    border-bottom: 2px solid var(--tinta);
+    color: var(--gris);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .servicios__cabecera span:nth-child(3) {
+    display: none;
+  }
+
+  .servicio {
+    grid-template-areas:
+      "hoy sistema"
+      "hoy detalle";
+  }
+
+  .servicio__hoy {
+    grid-area: hoy;
+  }
+
+  .servicio__sistema {
+    grid-area: sistema;
+  }
+
+  .servicio__detalle {
+    grid-area: detalle;
+  }
+}
+
+/* Tres columnas: hoy, el sistema y lo que incluye */
+@media (min-width: 62rem) {
+  .servicios__cabecera,
+  .servicio {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+  }
+
+  .servicios__cabecera span:nth-child(3) {
+    display: inline;
+  }
+
+  .servicio {
+    grid-template-areas: "hoy sistema detalle";
+  }
+}
+
+/* ---------- Proceso ----------
+   Cuatro etapas en orden. En pantallas angostas bajan por una línea
+   vertical; en anchas van en fila, unidas por una línea horizontal. */
+
+.pasos {
+  --separacion: 2rem;
+  display: grid;
+  gap: var(--separacion);
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paso {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto;
+  column-gap: 1rem;
+}
+
+/* Número: un cuadrado con la esquina cortada, como el botón */
+.paso__numero {
+  grid-column: 1;
+  grid-row: 1;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: linear-gradient(225deg, transparent 0.55rem, var(--tinta) calc(0.55rem + 0.5px));
+  color: #fff;
+  font-size: 1.25rem;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Tramo que une una etapa con la siguiente */
+.paso__tramo {
+  grid-column: 1;
+  grid-row: 2 / 5;
+  justify-self: center;
+  width: 2px;
+  margin-block: 0.5rem calc(0.5rem - var(--separacion));
+  background: var(--linea);
+}
+
+.paso:last-child .paso__tramo {
+  display: none;
+}
+
+.paso__titulo {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: center;
+  margin: 0;
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.375rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.paso .estado {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+.paso__descripcion {
+  grid-column: 2;
+  grid-row: 3;
+  max-width: 34rem;
+  margin: 0.7rem 0 0;
+  line-height: 1.5;
+}
+
+.paso__recibes {
+  grid-column: 2;
+  grid-row: 4;
+  display: grid;
+  gap: 0.15rem;
+  max-width: 34rem;
+  margin: 0.9rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--linea);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.paso__recibes span {
+  color: var(--gris);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.proceso__cierre {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(2.25rem, 5vw, 3.25rem);
+}
+
+@media (min-width: 60rem) {
+  .pasos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 0 var(--separacion);
+  }
+
+  /* Las filas de las cuatro etapas se alinean entre sí (subgrid) */
+  .paso {
+    grid-row: span 4;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    column-gap: 0;
+  }
+
+  .paso__tramo {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    justify-self: stretch;
+    width: auto;
+    height: 2px;
+    margin: 0 calc(-1 * var(--separacion)) 0 0;
+  }
+
+  /* "Sin costo" va sobre el tramo de su etapa */
+  .paso .estado {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    margin: 0 0 0 0.75rem;
+  }
+
+  /* En cuatro columnas el título se achica con la pantalla, para que la
+     palabra más larga ("Acompañamiento", 10 em) quepa en su columna. */
+  .paso__titulo {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    align-self: start;
+    margin-top: 1.25rem;
+    font-size: min(1.375rem, 2vw);
+  }
+
+  .paso__descripcion {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .paso__recibes {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    align-content: start;
+  }
+}
+
+/* ---------- Sobre mí ----------
+   Sin foto. A la izquierda, una presentación breve en primera persona que
+   termina con la firma; a la derecha, cómo es trabajar con Francisco, en
+   filas de dato y valor. */
+
+.sobre__cuerpo {
+  display: grid;
+  gap: clamp(2.25rem, 6vw, 3rem);
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.sobre__lema {
+  max-width: 36rem;
+  margin: 0;
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.sobre__presentacion {
+  max-width: 35rem;
+  margin: 1rem 0 0;
+  font-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.sobre__lema + .sobre__presentacion {
+  margin-top: 1.5rem;
+}
+
+/* La firma: la misma letra manuscrita y el mismo azul de lápiz de las notas */
+.sobre__firma {
+  width: fit-content;
+  margin: 1.75rem 0 0;
+  color: #1b3a9c;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  font-size: clamp(2rem, 1.8rem + 0.8vw, 2.5rem);
+  line-height: 1;
+  transform: rotate(-3deg);
+  transform-origin: left center;
+}
+
+.sobre__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+
+/* Ficha: cabecera pequeña sobre una línea gruesa, como las tablas del sitio */
+.sobre__ficha {
+  container-type: inline-size;
+}
+
+.sobre__subtitulo {
+  margin: 0;
+  padding-bottom: 0.65rem;
+  border-bottom: 2px solid var(--tinta);
+  color: var(--gris);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sobre__datos {
+  margin: 0;
+}
+
+.sobre__dato {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.sobre__dato dt {
+  color: var(--gris);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sobre__dato dd {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.sobre__dato strong {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+/* Con ancho suficiente, el dato va a la izquierda y su valor a la derecha */
+@container (min-width: 27rem) {
+  .sobre__dato {
+    grid-template-columns: 9.5rem minmax(0, 1fr);
+    column-gap: 1.25rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .sobre__cuerpo {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "nota ficha"
+      "acciones ficha";
+    gap: 2rem clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+
+  .sobre__nota {
+    grid-area: nota;
+  }
+
+  .sobre__ficha {
+    grid-area: ficha;
+  }
+
+  .sobre__acciones {
+    grid-area: acciones;
+  }
+}
+
+/* ---------- Tecnologías ----------
+   En vez de una fila de logos, una tabla: qué parte del sistema es, para
+   qué sirve y con qué herramientas se hace. Mismo aspecto que el registro
+   de proyectos. */
+
+.capas {
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  padding: 0;
+  border: 1px solid var(--linea);
+  list-style: none;
+  line-height: 1.45;
+}
+
+.capas__cabecera {
+  display: none;
+}
+
+/* En celular cada fila va apilada: parte, para qué sirve y herramientas */
+.capa {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "parte"
+    "paraque"
+    "herramientas";
+  gap: 0.4rem 1.5rem;
+  padding: 1.1rem 1rem;
+}
+
+.capa + .capa {
+  border-top: 1px solid var(--linea);
+}
+
+.capa__parte {
+  grid-area: parte;
+  margin: 0;
+  font-size: 1.0625rem;
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.capa__para-que {
+  grid-area: paraque;
+  max-width: 34rem;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.capa__herramientas {
+  grid-area: herramientas;
+  margin-top: 0.35rem;
+}
+
+.capa__herramientas ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Cada nombre va entero en una línea; la coma viaja con él */
+.capa__herramientas li {
+  display: inline-block;
+  margin-right: 0.28em;
+  font-weight: 650;
+}
+
+.capa__herramientas li:not(:last-child)::after {
+  content: ",";
+}
+
+/* Con algo más de ancho, las herramientas suben a la derecha */
+@media (min-width: 40rem) {
+  .capa {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas:
+      "parte herramientas"
+      "paraque herramientas";
+  }
+
+  .capa__herramientas {
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 60rem) {
+  .capas__cabecera,
+  .capa {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 6fr);
+    grid-template-areas: "parte paraque herramientas";
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-inline: 1.25rem;
+  }
+
+  .capas__cabecera {
+    align-items: center;
+    min-height: 2.5rem;
+    background: var(--niebla);
+    color: var(--gris);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+
+  .capas__cabecera + .capa {
+    border-top: 1px solid var(--linea);
+  }
+}
+
+/* ---------- Preguntas frecuentes ----------
+   Cada pregunta es un <details>: se abre y se cierra sin JavaScript. El
+   signo de la izquierda es el cuadrado de esquina cortada de los pasos del
+   proceso, con un "+" que pasa a "-" al abrir. */
+
+/* Este título es más largo que los demás: se le deja el ancho completo */
+.preguntas .seccion__cabeza {
+  max-width: none;
+}
+
+.preguntas .seccion__entrada {
+  max-width: 42rem;
+}
+
+.preguntas__cuerpo {
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 3.5rem);
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.preguntas__lista {
+  border-top: 2px solid var(--tinta);
+}
+
+.pregunta {
+  border-bottom: 1px solid var(--linea);
+}
+
+.pregunta summary {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  padding-block: 1.1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+
+.pregunta__titulo {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+
+.pregunta__signo {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: linear-gradient(225deg, transparent 0.3rem, var(--tinta) calc(0.3rem + 0.5px));
+}
+
+/* Solo donde hay cursor: en pantallas táctiles el color quedaría pegado
+   en la última pregunta tocada */
+@media (hover: hover) {
+  .pregunta summary:hover .pregunta__titulo {
+    color: var(--azul-texto);
+  }
+
+  .pregunta summary:hover .pregunta__signo {
+    background: linear-gradient(225deg, transparent 0.3rem, var(--azul-texto) calc(0.3rem + 0.5px));
+  }
+}
+
+/* Dos barras blancas forman el "+"; al abrir, la vertical se acuesta */
+.pregunta__signo::before,
+.pregunta__signo::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 1px);
+  left: calc(50% - 0.3125rem);
+  width: 0.625rem;
+  height: 2px;
+  background: #fff;
+}
+
+.pregunta__signo::after {
+  transform: rotate(90deg);
+  transition: transform 0.2s ease;
+}
+
+.pregunta[open] .pregunta__signo::after {
+  transform: none;
+}
+
+/* La respuesta queda alineada con el texto de la pregunta */
+.pregunta__respuesta {
+  max-width: 39rem;
+  margin: 0;
+  padding: 0 0 1.35rem 2.4rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+/* Donde el navegador lo permite, la respuesta se despliega en vez de
+   aparecer de golpe; en los demás se abre igual, sin movimiento */
+@supports selector(::details-content) {
+  .pregunta {
+    interpolate-size: allow-keywords;
+  }
+
+  .pregunta::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.25s ease,
+      content-visibility 0.25s allow-discrete;
+  }
+
+  .pregunta[open]::details-content {
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pregunta::details-content {
+      transition: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pregunta__signo::after {
+    transition: none;
+  }
+}
+
+/* Invitación a preguntar otra cosa: parte con la misma raya de la lista */
+.preguntas__otra {
+  padding-top: 1.1rem;
+  border-top: 2px solid var(--tinta);
+}
+
+.preguntas__otra-titulo {
+  margin: 0;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.preguntas__otra p {
+  margin: 0.5rem 0 0;
+  line-height: 1.55;
+}
+
+.preguntas__otra-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 60rem) {
+  .preguntas__cuerpo {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: start;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+/* ---------- Pie ----------
+   El único bloque oscuro de la página. La esquina cortada de arriba es la
+   del botón, en grande. Primero la invitación final a conversar; debajo,
+   la marca, las secciones y el contacto. */
+
+.pie {
+  --pie-suave: #b9c5da;
+  --pie-linea: #2c3957;
+  --corte: clamp(1.5rem, 4.5vw, 3.25rem);
+  padding-block: clamp(3.5rem, 8vw, 6rem) 1.75rem;
+  background: linear-gradient(225deg, #fff var(--corte), var(--tinta) calc(var(--corte) + 0.5px));
+  color: #fff;
+  font-family: var(--fuente);
+}
+
+.pie :focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Al llegar por un enlace, el título queda despejado de la barra fija */
+.pie [id] {
+  scroll-margin-top: 7rem;
+}
+
+/* Mismo tamaño que los títulos de sección; en celular se achica lo justo
+   (8.9vw) para que quede en dos líneas y no en tres */
+.pie__titulo {
+  max-width: 44rem;
+  margin: 0;
+  color: #fff;
+  font-size: min(8.9vw, clamp(2.25rem, 1.5rem + 3.4vw, 4rem));
+  text-wrap: balance;
+}
+
+.pie__texto {
+  max-width: 36rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pie__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.pie .enlace {
+  color: #fff;
+}
+
+.pie .enlace:hover {
+  color: #a9d2ff;
+}
+
+.pie__datos {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: clamp(3rem, 8vw, 5.5rem);
+  padding-top: clamp(2rem, 5vw, 3rem);
+  border-top: 1px solid var(--pie-linea);
+}
+
+.pie__nombre {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.pie__marca p {
+  max-width: 20rem;
+  margin: 0.3rem 0 0;
+  color: var(--pie-suave);
+  line-height: 1.5;
+}
+
+.pie__subtitulo {
+  margin: 0 0 0.45rem;
+  color: var(--pie-suave);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pie__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie__lista a,
+.pie__contacto a {
+  display: inline-block;
+  padding-block: 0.4rem;
+  color: #fff;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.pie__lista a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--azul);
+}
+
+.pie__contacto {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+.pie__contacto dt {
+  margin-bottom: 0.45rem;
+  color: var(--pie-suave);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.pie__contacto dd {
+  margin: 0;
+}
+
+.pie__contacto a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  text-decoration-color: var(--azul);
+}
+
+.pie__contacto a:hover {
+  color: #a9d2ff;
+}
+
+.pie__legal {
+  margin: clamp(2.5rem, 6vw, 3.5rem) 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--pie-linea);
+  color: var(--pie-suave);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 40rem) {
+  .pie__datos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 3rem;
+  }
+
+  .pie__marca {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 60rem) {
+  .pie__datos {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+  }
+
+  .pie__marca {
+    grid-column: auto;
+  }
+}
+
+/* ---------- Caso de estudio ----------
+   La ficha de un proyecto en grande. Arriba, de qué se trata y las capturas
+   del sitio (las mismas de la portada); después el problema, la solución,
+   cómo se construyó y qué cambió. */
+
+.caso-portada {
+  background: #fff;
+  color: var(--tinta);
+  font-family: var(--fuente);
+  /* Abajo no lleva espacio: la sección que sigue ya trae el suyo */
+  padding-block: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.caso-portada__rejilla {
+  display: grid;
+  gap: clamp(2rem, 6vw, 3rem);
+}
+
+/* Lado a lado, como la portada del sitio: el texto a la izquierda */
+@media (min-width: 60rem) {
+  .caso-portada__rejilla {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+/* El cliente en una línea y, debajo, lo que se logró. Queda más chico que los
+   títulos de sección para que no pase de tres líneas. */
+.caso-portada__titulo {
+  margin: 1rem 0 0;
+  font-size: clamp(1.875rem, 1.3rem + 2.5vw, 2.875rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.caso-portada__titulo span {
+  display: block;
+}
+
+.caso-portada__entrada {
+  max-width: 37rem;
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.caso__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1.5rem;
+}
+
+/* Datos del encargo. En pantallas angostas, un renglón por dato; en anchas,
+   una tabla de dos filas con los nombres arriba, como la ficha de la portada. */
+.caso__datos {
+  margin: clamp(2rem, 5vw, 3.25rem) 0 0;
+  border: 1px solid var(--linea);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.caso__datos div {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+}
+
+.caso__datos div + div {
+  border-top: 1px solid var(--linea);
+}
+
+.caso__datos dt {
+  color: var(--gris);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.caso__datos dd {
+  margin: 0;
+}
+
+/* El enlace va dentro de una frase: se le agranda la zona que responde al
+   dedo sin mover el renglón. */
+.caso__datos a {
+  padding-block: 0.3rem;
+}
+
+@media (min-width: 60rem) {
+  .caso__datos {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 6fr);
+  }
+
+  .caso__datos div {
+    display: block;
+    padding: 0;
+  }
+
+  .caso__datos div + div {
+    border-top: 0;
+  }
+
+  .caso__datos div:nth-child(n + 4) {
+    border-top: 1px solid var(--linea);
+  }
+
+  .caso__datos dt {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+    padding-inline: 1.25rem;
+    border-bottom: 1px solid var(--linea);
+    background: var(--niebla);
+  }
+
+  .caso__datos dd {
+    padding: 0.85rem 1.25rem;
+  }
+}
+
+/* Aquí hay títulos más largos que en la portada ("Cómo se construyó"): se les
+   deja el ancho completo y solo la bajada conserva su medida de lectura. */
+.caso .seccion__cabeza {
+  max-width: none;
+}
+
+.caso .seccion__entrada {
+  max-width: 42rem;
+}
+
+/* El problema: la frase que lo resume va escrita a mano, como todo lo
+   "manual" del sitio; al lado, cómo se trabajaba antes. */
+.caso__problema {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+.caso__mano {
+  max-width: 27rem;
+  margin: 0;
+  color: #1b3a9c;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  font-size: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+  line-height: 1.2;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
+}
+
+.caso__texto {
+  max-width: 38rem;
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.caso__puntos {
+  max-width: 38rem;
+  margin-top: 1rem;
+}
+
+.caso__cierre {
+  max-width: 34rem;
+  margin: 1.75rem 0 0;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+@media (min-width: 60rem) {
+  .caso__problema {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+}
+
+/* La solución: tres partes de un mismo sistema. En celular bajan como filas
+   de una tabla; en pantallas anchas van en tres columnas. */
+.caso__piezas {
+  display: grid;
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  padding: 0;
+  border-top: 2px solid var(--tinta);
+  list-style: none;
+}
+
+.caso__pieza {
+  padding-block: 1.5rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.caso__pieza h3 {
+  margin: 0;
+  font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.625rem);
+  font-stretch: 118%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+
+.caso__pieza p {
+  max-width: 34rem;
+  margin: 0.75rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 60rem) {
+  .caso__piezas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+    border-top: 0;
+  }
+
+  .caso__pieza {
+    padding-block: 1.25rem 0;
+    border-top: 2px solid var(--tinta);
+    border-bottom: 0;
+  }
+}
+
+/* Resultados: qué cambió y, al lado, qué significa */
+.caso__resultados {
+  margin: clamp(2rem, 5vw, 3.5rem) 0 0;
+  border-top: 2px solid var(--tinta);
+}
+
+.caso__resultado {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 1.1rem;
+  border-bottom: 1px solid var(--linea);
+}
+
+.caso__resultado dt {
+  font-size: clamp(1.125rem, 1.05rem + 0.4vw, 1.3125rem);
+  font-stretch: 108%;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.caso__resultado dd {
+  max-width: 36rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (min-width: 46rem) {
+  .caso__resultado {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    column-gap: clamp(2rem, 5vw, 3.5rem);
+    align-items: baseline;
+  }
+}
+
+.caso__resultados + .caso__enlaces {
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+/* ---------- Página que no existe (404) ----------
+   Las dos voces de la portada: la pregunta va escrita a mano y la respuesta,
+   en la letra del sistema. Ver app/global-not-found.tsx. */
+
+.perdida {
+  padding-block: clamp(3.5rem, 14vh, 8rem) clamp(3rem, 8vh, 5rem);
+  background: #fff;
+  color: var(--tinta);
+  font-family: var(--fuente);
+}
+
+.perdida :focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 3px;
+}
+
+.perdida__mano {
+  width: fit-content;
+  margin: 0 0 0.3em;
+  color: #1b3a9c;
+  font-family: var(--fuente-mano), cursive;
+  font-variant-ligatures: no-contextual;
+  /* Parte en 27px para que la pregunta quepa en una línea en pantallas de 320px */
+  font-size: clamp(1.7rem, 0.9rem + 4vw, 3.5rem);
+  line-height: 1;
+  transform: rotate(-2deg);
+  transform-origin: left bottom;
+}
+
+.perdida__titulo {
+  max-width: 14em;
+  margin: 0;
+  font-size: clamp(2.125rem, 1.2rem + 4.4vw, 4rem);
+  text-wrap: balance;
+}
+
+.perdida__texto {
+  max-width: 34rem;
+  margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.perdida__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.75rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem);
+}
+
+/* Salida para quien llegó desde la versión en inglés */
+.perdida__ingles {
+  max-width: 34rem;
+  margin: clamp(2.5rem, 7vw, 4rem) 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--linea);
+  color: var(--gris);
+  line-height: 1.6;
+}

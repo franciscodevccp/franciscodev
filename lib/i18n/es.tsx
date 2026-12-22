@@ -1,18 +1,14 @@
 /**
- * Diccionario en español: los textos que la landing mostraba antes de existir
- * /en, movidos aquí sin cambios para que la versión en español quede idéntica.
- * El orden de las claves sigue el orden de las secciones del componente.
+ * Diccionario en español. El orden de las claves sigue el orden de las
+ * secciones de la portada.
  */
-import { Fragment } from "react";
 import type { Dict } from "./types";
 
 export const es: Dict = {
   wa: {
     contact: "Hola Francisco, vi tu página web y me gustaría más información sobre tus servicios.",
     assessment: "Hola Francisco, me gustaría agendar una asesoría gratuita para mi negocio.",
-    quote: "Hola Francisco, me interesa solicitar una cotización para un proyecto.",
-    project: "Hola Francisco, tengo un proyecto en mente y me gustaría conversarlo contigo.",
-    sell: "Hola Francisco, quiero vender online: una tienda o sitio de venta con pagos integrados.",
+    sell: "Hola Francisco, quiero vender en línea: una tienda o sitio de venta con pagos integrados.",
     ops: "Hola Francisco, quiero ordenar y controlar mi operación con un sistema administrativo.",
     software: "Hola Francisco, necesito software a medida para web y móvil.",
   },
@@ -20,238 +16,260 @@ export const es: Dict = {
     subject: "Proyecto de software — Francisco Dev",
     body: "Hola Francisco:\n\nCuéntame sobre mi proyecto:\n- Qué necesito:\n- Mi negocio / país:\n- Plazo aproximado:\n",
   },
-  nav: { cta: "Hablemos" },
+  nav: {
+    cta: "Hablemos",
+    proyectos: "Proyectos",
+    servicios: "Servicios",
+    proceso: "Proceso",
+    sobreMi: "Sobre mí",
+    etiqueta: "Secciones",
+    idiomas: "Idioma",
+    saltar: "Saltar al contenido",
+  },
   hero: {
-    eyebrow: "Consultoría Tecnológica",
-    t1: "Del ",
-    g1: "Caos Manual",
-    t2: "al ",
-    g2: "Control Digital",
-    subtitle: (
-      <>
-        Te ayudo a vender online, ordenar tu operación y llevar tu software a cualquier dispositivo.
-        <span className="text-cyan-400 font-medium"> Tecnología que se adapta a tu negocio</span>, no al revés.
-      </>
-    ),
-    ctaPrimary: "Agendar Asesoría Gratis",
-    ctaSecondary: "Ver Soluciones",
-    alt: "Escritorio tech moderno",
-  },
-  problem: {
-    eyebrow: "El Problema",
-    titleTop: "¿Tu escritorio",
-    titleRed: "se ve así?",
-    subtitle: "El desorden administrativo te está costando dinero, tiempo y oportunidades. Estos problemas son más comunes de lo que crees:",
-    items: [
-      "Procesos manuales que ralentizan tu operación",
-      "Datos fragmentados en hojas de cálculo y sistemas desconectados",
-      "Sin visibilidad en tiempo real para tomar decisiones",
+    lineas: [
+      ["Del caos", "manual"],
+      ["al control", "digital."],
     ],
-    alt: "Escritorio caótico con papeles desorganizados",
+    ajusteTitular: 10.5,
+    ajusteTitularMovil: 18.4,
+    ajusteMano: 14.9,
+    mesa: {
+      etiqueta: "Ejemplo: cinco pendientes de un negocio, primero sueltos y después ordenados en un sistema",
+      manual: "Manual",
+      digital: "Digital",
+      cambiar: "Cambiar la vista del ejemplo",
+      pieManual: "Cinco pendientes, cinco lugares distintos.",
+      pieDigital: "Los mismos cinco, en un solo lugar.",
+      columnas: ["Tipo", "Detalle", "Estado"],
+      nota: {
+        texto: "Llamar a don Luis. ¿Llega viernes o sábado?",
+        fila: { tipo: "Recordatorio", detalle: "Luis Soto llega el viernes\u00a013", estado: "Confirmado" },
+      },
+      planilla: {
+        archivo: "reservas_FINAL_v3.xlsx",
+        columnas: ["Mes", "Ingresos"],
+        filas: [
+          ["Enero", "$980.000"],
+          ["Febrero", "$1.105.000"],
+        ],
+        ultimoMes: "Marzo",
+        error: "#¡REF!",
+        fila: { tipo: "Ingresos", detalle: "Marzo: $1.240.000", estado: "Se calcula solo" },
+      },
+      mensaje: {
+        titulo: "Mensaje nuevo",
+        hace: "hace 2 días",
+        texto: "Hola, ¿tienen cabaña para el sábado?",
+        pendiente: "Sin responder",
+        fila: { tipo: "Consulta", detalle: "Cabaña para el sábado\u00a014", estado: "Respondida" },
+      },
+      comprobante: {
+        titulo: "COMPROBANTE",
+        detalle: "Transferencia recibida",
+        fecha: "11/03 10:42",
+        monto: "$40.000",
+        origen: "Origen: ****4821",
+        apunte: "¿de quién?",
+        fila: { tipo: "Pago", detalle: "Abono de $40.000, familia Rojas", estado: "Asignado" },
+      },
+      agenda: {
+        dia: "Sábado 14",
+        linea: "Cabaña 3: Rojas",
+        choque: "Cabaña 3: Muñoz??",
+        fila: { tipo: "Reserva", detalle: "Cabaña\u00a03, sábado\u00a014: familia Rojas", estado: "Sin doble reserva" },
+      },
+    },
+    entrada: "Construyo tiendas en línea, sistemas de reservas y paneles de administración para negocios que ya no caben en una planilla.",
+    promesa: "La maqueta y el presupuesto no tienen costo.",
+    verProyectos: "Ver proyectos",
+    ctaPrimary: "Agendar asesoría gratis",
   },
-  process: {
-    eyebrow: "Mi Proceso",
-    t: "Tecnología que se Adapta a",
-    g: " Tu Negocio",
-    tagline: "No al revés.",
-    subtitle: "Nada de plantillas genéricas. Cada solución se diseña desde cero, escuchando tu realidad y construyendo exactamente lo que tu negocio necesita.",
-    steps: [
+  proyectos: {
+    titulo: "Proyectos",
+    entrada:
+      "Sistemas y sitios que diseñé, construí y publiqué. Cada uno dice en qué estado está: en uso por el cliente, entregado o hecho como demo para postular a una licitación.",
+    estado: "Estado",
+    rubro: "Rubro",
+    tamano: "Tamaño",
+    hechoCon: "Hecho con",
+    otros: "Más proyectos destacados",
+    columnas: ["Proyecto", "Qué hace", "Estado", "Tamaño"],
+    seAbreAparte: "se abre en otra pestaña",
+  },
+  servicios: {
+    titulo: "Servicios",
+    entrada: "Parto de cómo trabaja tu negocio hoy y construyo el sistema a su medida.",
+    columnas: ["Hoy", "Con un sistema a medida", "Incluye"],
+    ejemplo: "Ejemplo",
+    consultar: "Consultar por WhatsApp",
+    filas: [
       {
-        title: "Diagnóstico Gratuito",
-        description: "Escucho tu problema real. Identifico dónde pierdes tiempo y dinero hoy.",
-        deliverable: "Resumen de tu problema principal",
+        hoy: "“Vendo por WhatsApp y cobro por transferencia.”",
+        nombre: "Vender en línea",
+        descripcion: "Tiendas y sitios de venta con pagos integrados, listos para recibir pedidos y cobrar en línea.",
+        incluye: ["Catálogo y carrito de compra", "Pagos en línea integrados", "Tienda abierta las 24 horas"],
+        ejemplo: "Entre Huevos y Quesos",
       },
       {
-        title: "Diseño a Medida",
-        description: "Dibujo cómo funcionará la solución. Recibes una maqueta visual GRATIS antes de pagar.",
-        deliverable: "Maqueta demo + Presupuesto",
+        hoy: "“Las reservas y el stock los llevo en una planilla.”",
+        nombre: "Ordenar y controlar tu operación",
+        descripcion: "Sistemas de administración, inventario y reservas para tener toda la operación en un solo lugar.",
+        incluye: ["Inventario y reservas", "Toda la operación centralizada", "Reportes en tiempo real"],
+        ejemplo: "Domos El Tabo y Hotel de la Costa",
       },
       {
-        title: "Desarrollo Tecnológico",
-        description: "Desarrollo tu solución con avances semanales. Sin desaparecer por semanas.",
-        deliverable: "Sistema funcionando al 100%",
-      },
-      {
-        title: "Acompañamiento",
-        description: "Te capacito a ti y tu equipo. Incluye videos explicativos y soporte inicial.",
-        deliverable: "Manuales + Garantía",
+        hoy: "“En terreno anotamos en papel y después lo pasamos al computador.”",
+        nombre: "Trabajar desde cualquier dispositivo",
+        descripcion: "Aplicaciones web y móviles que funcionan bien en cualquier pantalla: computador, tablet o celular.",
+        incluye: ["Web y móvil a medida", "Se adapta a cualquier pantalla", "Acceso desde donde estés"],
+        ejemplo: "Innovautos",
       },
     ],
-    freeBadge: "¡GRATIS!",
-    noRiskBold: "Sin riesgo:",
-    noRiskRest: "Ves la maqueta antes de comprometerte",
-    cta: "Agendar Diagnóstico Gratis",
+    rubros: "Rubros en los que ya trabajé: turismo y hotelería, salud, alimentos, automotriz y marketing.",
   },
-  services: {
-    eyebrow: "En qué te ayudo",
-    t: "Tres formas de",
-    g: " impulsar tu negocio",
-    subtitle: "Cada solución se diseña a la medida de tu operación. Tecnología que se adapta a tu negocio, no al revés.",
-    cards: [
+  proceso: {
+    titulo: "Proceso",
+    entrada: "Cuatro etapas. Las dos primeras no tienen costo: ves la maqueta y el presupuesto antes de decidir.",
+    sinCosto: "Sin costo",
+    recibes: "Recibes",
+    pasos: [
       {
-        title: "Vender online",
-        description: "Tiendas y sitios de venta con pagos integrados, listos para recibir clientes y cobrar sin intermediarios.",
-        features: ["Catálogo y carrito de compra", "Pagos online integrados", "Listo para vender 24/7"],
+        titulo: "Diagnóstico",
+        descripcion: "Conversamos sobre cómo trabajas hoy e identifico dónde pierdes tiempo y dinero.",
+        recibes: "Un resumen de tu problema principal",
+        sinCosto: true,
       },
       {
-        title: "Ordenar y controlar tu operación",
-        description: "Sistemas administrativos, inventario, reservas y ERP para tener todo bajo control en un solo lugar.",
-        features: ["Inventario y reservas", "Toda tu operación centralizada", "Reportes en tiempo real"],
+        titulo: "Diseño a medida",
+        descripcion: "Dibujo cómo va a funcionar la solución y te la muestro en una maqueta.",
+        recibes: "Maqueta y presupuesto",
+        sinCosto: true,
       },
       {
-        title: "Software en cualquier dispositivo",
-        description: "Apps web y móviles que se ven y funcionan bien en cualquier pantalla, sin instalar nada extra.",
-        features: ["Web y móvil a medida", "Se adapta a cualquier pantalla", "Acceso desde donde estés"],
+        titulo: "Desarrollo",
+        descripcion: "Construyo el sistema y te muestro los avances cada semana.",
+        recibes: "El sistema funcionando",
+        sinCosto: false,
+      },
+      {
+        titulo: "Acompañamiento",
+        descripcion: "Capacito a tu equipo, con videos explicativos y soporte inicial.",
+        recibes: "Manuales y garantía",
+        sinCosto: false,
       },
     ],
-    sectorsLabel: "Sectores donde he trabajado",
-    sectors: ["Turismo y Hotelería", "Salud", "Automotriz", "Retail y Comercio", "Talleres y Servicios", "Startups y Tech", "Más sectores"],
-    cta: "Solicitar Cotización",
   },
-  about: {
-    eyebrow: "Sobre Mí",
-    badge: "Consultor IT",
-    titlePre: "Hola, soy ",
-    titleName: "Francisco",
-    p1: (
-      <>
-        Más que un desarrollador de software, soy un <span className="text-slate-900 font-medium">consultor apasionado</span> por transformar el caos operativo en soluciones digitales eficientes y rentables.
-      </>
-    ),
-    quote: "Tecnología que se adapta a tu negocio, no al revés.",
-    paragraphs: [
-      <Fragment key="enlatados">
-        No creo en vender &ldquo;enlatados&rdquo;. Me dedico a <span className="text-slate-900 font-medium">escuchar y entender a fondo</span> los desafíos únicos de tu organización —ya seas una startup, un hotel, una clínica o una empresa establecida— antes de escribir una sola línea de código.
-      </Fragment>,
-      <Fragment key="objetivo">
-        Mi objetivo final es simple: <span className="text-slate-900 font-medium">liberar a ti y a tu equipo</span> de las tareas manuales y repetitivas, devolviéndoles el tiempo valioso para enfocarse en lo que realmente importa: <span className="gradient-text font-semibold">hacer crecer el negocio</span>.
-      </Fragment>,
+  sobreMi: {
+    titulo: "Sobre mí",
+    lema: "Tecnología que se adapta a tu negocio, no al revés.",
+    presentacion: [
+      "Soy Francisco, desarrollador de software. No vendo sistemas enlatados: antes de escribir código converso contigo y con tu equipo para entender cómo trabajan hoy.",
+      "Con eso diseño y construyo el sistema, para que dejen de hacer a mano lo que se puede automatizar y tengan la información del negocio en un solo lugar.",
     ],
-    ctaWa: "Conversemos",
-    ctaEmail: "Escríbeme un correo",
-    alt: "Francisco - Consultor IT",
+    firma: "Francisco",
+    datosTitulo: "Cómo es trabajar conmigo",
+    datos: [
+      {
+        etiqueta: "Con quién hablas",
+        valor: "Directo conmigo",
+        detalle: "Quien te responde es quien diseña y programa tu sistema.",
+      },
+      { etiqueta: "Dónde", valor: "En Chile, 100% remoto", detalle: "Con clientes de toda Latinoamérica." },
+      { etiqueta: "Avances", valor: "Cada semana", detalle: "Por WhatsApp y videollamada." },
+      { etiqueta: "Acuerdo", valor: "Con contrato", detalle: "Define alcance, plazos y pagos por etapas." },
+      {
+        etiqueta: "Después de la entrega",
+        valor: "Garantía y acompañamiento",
+        detalle: "Si aparece un error técnico en ese periodo, lo soluciono sin costo.",
+      },
+    ],
+    whatsapp: "Conversemos por WhatsApp",
+    correo: "Escríbeme un correo",
   },
-  portfolio: {
-    eyebrow: "Casos Reales",
-    t: "Portafolio de ",
-    g: "Proyectos",
-    subtitle: "Soluciones implementadas en distintos sectores e industrias",
-    featuredBadge: "★ Proyecto Destacado",
-    igLabel: "@domoseltabo · 206K seguidores",
-    featured: {
-      badge: "Turismo",
-      alt: "Domos El Tabo - Sistema de Reservas",
-      title: "Domos El Tabo",
-      lead: "Reservas directas 24/7.",
-      rest: "Los huéspedes reservan y pagan online por su cuenta, sin llamadas ni planillas. Cero dobles reservas y atención automática por WhatsApp a toda hora.",
-      bullets: [
-        "Reservas y pagos online sin intermediarios",
-        "Cero dobles reservas, agenda siempre al día",
-        "Atención automática por WhatsApp 24/7",
-      ],
-      chips: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "Flow", "WhatsApp API", "Cloudflare"],
-      liveCta: "Ver sitio en vivo",
+  tecnologias: {
+    titulo: "Tecnologías",
+    entrada:
+      "Con esto están hechos los proyectos de arriba. La base es de código abierto y de uso extendido: no depende de licencias ni de un solo proveedor.",
+    columnas: ["Parte del sistema", "Para qué sirve", "Herramientas"],
+    filas: {
+      pantallas: {
+        parte: "Pantallas",
+        paraQue: "Lo que ves y usas: sitios, paneles de administración y apps móviles.",
+      },
+      servidor: { parte: "Servidor", paraQue: "Las reglas del negocio: cálculos, permisos y tareas programadas." },
+      datos: { parte: "Datos", paraQue: "Donde queda guardada la información." },
+      conexiones: {
+        parte: "Conexiones",
+        paraQue: "Pagos en línea, WhatsApp, correo, facturación y asistentes con IA.",
+      },
+      pruebas: {
+        parte: "Pruebas",
+        paraQue: "Revisiones automáticas para que un cambio no rompa lo que ya funciona.",
+      },
+      publicacion: { parte: "Publicación", paraQue: "Donde vive el sistema y cómo llegan los cambios." },
     },
-    hotel: {
-      badge: "Hotelería",
-      title: "Hotel de la Costa",
-      lead: "Toda la recepción en una pantalla.",
-      rest: "El equipo opera reservas, habitaciones y pagos sin planillas sueltas ni dobles registros.",
-      bullets: [
-        "Disponibilidad de habitaciones al instante",
-        "Pagos e historial de cada huésped en un lugar",
-        "Reportes claros para decidir",
-      ],
-    },
-    ehq: {
-      badge: "Alimentos",
-      devBadge: "En desarrollo",
-      title: "Entre Huevos y Quesos",
-      lead: "Catálogo siempre visible.",
-      rest: "Los clientes ven los productos y contactan al instante, sin depender solo de las redes sociales.",
-      bullets: [
-        "Catálogo de productos siempre a mano",
-        "Clientes que llegan y contactan directo",
-        "Una marca que se ve profesional",
-      ],
-    },
-    archiva: {
-      badge: "Cloud / SaaS",
-      title: "ArchivaCloud",
-      lead: "Archivos compartidos sin exponer tus datos.",
-      rest: "Sube y comparte documentos pesados de forma segura, con acceso controlado para cada persona.",
-      bullets: [
-        "Compartir archivos pesados sin riesgo",
-        "Acceso controlado por usuario",
-        "Datos cifrados de punta a punta",
-      ],
-    },
-    data: {
-      badge: "Datos / ETL",
-      title: "Data Cleaner",
-      lead: "Datos ordenados y confiables.",
-      rest: "Convierte planillas desordenadas en información lista para usar, sin errores ni duplicados.",
-      bullets: [
-        "Adiós a los datos duplicados y con errores",
-        "Información validada y consistente",
-        "Lista para exportar y decidir",
-      ],
-    },
-    ctaQuestion: "¿Quieres ver tu empresa aquí?",
-    cta: "Comenzar mi Proyecto",
-    lightboxAlt: "Proyecto expandido",
   },
-  stack: {
-    eyebrow: "Tecnologías Modernas",
-    t: "Stack ",
-    g: "de Desarrollo",
-    subtitle: "Trabajo con las herramientas más actuales y robustas del mercado",
-  },
-  faq: {
-    eyebrow: "Resolviendo Dudas",
-    t: "Preguntas ",
-    g: "Frecuentes",
-    subtitle: "Las dudas más comunes que tienen los empresarios antes de dar el salto digital",
+  preguntas: {
+    titulo: "Preguntas frecuentes",
+    entrada: "Lo que más me preguntan antes de empezar un proyecto.",
     items: [
       {
-        question: "¿Tengo que ser experto en computación para usar lo que construyes?",
-        answer: "No. Mi trabajo es traducir procesos complejos en pantallas simples. Diseño interfaces intuitivas (similares a usar una App bancaria) para que tú y tu equipo las usen desde el primer día sin complicaciones.",
+        pregunta: "¿Cuánto cuesta un sistema a medida?",
+        respuesta:
+          "Depende de lo que necesites. Las dos primeras etapas no tienen costo: conversamos, te muestro una maqueta y recibes el presupuesto antes de decidir. Si seguimos, los pagos van por etapas y quedan definidos en el contrato.",
       },
       {
-        question: "¿Puedo ver la información desde mi celular o fuera de la oficina?",
-        answer: "Sí, totalmente. Todo lo que desarrollo es tecnología web responsiva. Podrás controlar tu inventario, ver reportes o gestionar pedidos desde tu celular, tablet o computador, estés donde estés, sin instalar nada extra.",
+        pregunta: "¿Tengo que ser experto en computación para usar lo que construyes?",
+        respuesta:
+          "No. Mi trabajo es convertir procesos complejos en pantallas simples, tan fáciles de usar como la app de tu banco. Además capacito a tu equipo y dejo videos explicativos, para que lo usen desde el primer día.",
       },
       {
-        question: "¿Trabajas con empresas de cualquier tamaño e industria?",
-        answer: "Sí. He trabajado con startups, clínicas, hoteles, talleres mecánicos y empresas establecidas. Mi enfoque modular permite adaptarme a cualquier presupuesto y sector: construimos lo que necesitas hoy y escalamos después según tu crecimiento.",
+        pregunta: "¿Puedo ver la información desde mi celular o fuera de la oficina?",
+        respuesta:
+          "Sí. Lo que desarrollo funciona en el navegador y se adapta a cualquier pantalla: revisas el inventario, los reportes o los pedidos desde el celular, la tablet o el computador, sin instalar nada extra.",
       },
       {
-        question: "¿Trabajas con empresas de otros países de forma remota?",
-        answer: "Sí. Trabajo 100% remoto con clientes de toda Latinoamérica. Cada proyecto parte con un proceso claro y un contrato que define alcance, plazos y pagos por etapas. Tendrás avances semanales, comunicación directa por WhatsApp y videollamada, y referencias disponibles a pedido.",
+        pregunta: "¿Trabajas con empresas de cualquier tamaño e industria?",
+        respuesta:
+          "Sí. Ya trabajé en turismo y hotelería, salud, alimentos, automotriz y marketing. El sistema se construye por etapas: parto por lo que necesitas hoy y lo amplío después, según tu presupuesto y cómo crezca tu negocio.",
       },
       {
-        question: "¿Qué pasa si algo falla después de la entrega?",
-        answer: "No te dejo solo. Todos mis desarrollos incluyen un periodo de garantía y acompañamiento posterior a la entrega. Si aparece un error técnico en ese lapso, lo soluciono sin costo. Además, ofrezco planes de soporte para tu tranquilidad a largo plazo.",
+        pregunta: "¿Trabajas con empresas de otros países de forma remota?",
+        respuesta:
+          "Sí. Trabajo 100% remoto con clientes de toda Latinoamérica. Cada proyecto parte con un contrato que define alcance, plazos y pagos por etapas. Recibes avances cada semana, hablamos por WhatsApp y videollamada, y puedo darte referencias si las pides.",
       },
       {
-        question: "¿Puedo justificar este gasto en mi empresa?",
-        answer: "Sí. Por cada proyecto emito un comprobante por servicios profesionales de consultoría y desarrollo, para que respaldes la inversión en la contabilidad de tu empresa.",
+        pregunta: "¿Qué pasa si algo falla después de la entrega?",
+        respuesta:
+          "Todos mis desarrollos incluyen un periodo de garantía y acompañamiento después de la entrega. Si aparece un error técnico en ese periodo, lo soluciono sin costo. También ofrezco planes de soporte a largo plazo.",
+      },
+      {
+        pregunta: "¿Puedo justificar este gasto en mi empresa?",
+        respuesta:
+          "Sí. Por cada proyecto emito un comprobante por servicios profesionales de consultoría y desarrollo, para que respaldes la inversión en la contabilidad de tu empresa.",
       },
     ],
-    ctaQuestion: "¿Tienes otra pregunta?",
-    cta: "Pregúntame directamente",
+    otra: {
+      titulo: "¿Tienes otra pregunta?",
+      texto: "Escríbeme y la conversamos.",
+      whatsapp: "Pregúntame por WhatsApp",
+      correo: "Escríbeme un correo",
+    },
   },
-  footer: {
-    blurb: "Consultoría tecnológica y desarrollo de software a medida para empresas que buscan digitalizar sus operaciones.",
-    remoteBrand: "Trabajo remoto · LATAM",
-    helpTitle: "En qué te ayudo",
-    helpLinks: ["Vender online", "Ordenar tu operación", "Software a medida"],
-    contactTitle: "Contacto",
-    remoteContact: "Trabajo remoto · LATAM",
-    projectTitle: "¿Tienes un proyecto?",
-    projectText: "Conversemos sobre cómo puedo ayudarte a digitalizar tu negocio.",
-    waCta: "Escribir por WhatsApp",
-    emailCta: "Escribir un correo",
-    rights: "Todos los derechos reservados.",
+  pie: {
+    cierre: {
+      titulo: "Cuéntame cómo trabajas hoy.",
+      texto:
+        "La primera conversación y la maqueta no tienen costo: ves cómo quedaría tu sistema y el presupuesto antes de decidir.",
+      correo: "Escríbeme un correo",
+    },
+    descripcion: "Software a medida para negocios. Trabajo remoto desde Chile.",
+    navTitulo: "Secciones",
+    navEtiqueta: "Pie de página",
+    contactoTitulo: "Contacto",
+    whatsapp: "WhatsApp",
+    correo: "Correo",
+    derechos: "Todos los derechos reservados.",
   },
 };

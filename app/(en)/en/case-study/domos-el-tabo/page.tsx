@@ -1,29 +1,13 @@
 import type { Metadata } from "next";
-import CaseStudyDomos from "@/components/case-study-domos";
+import { CasoDeEstudio } from "@/components/caso/caso-de-estudio";
+import { CASO_DOMOS, PROYECTO_DOMOS, RUTAS_CASO_DOMOS, metadatosCasoDomos } from "@/lib/casos/domos-el-tabo";
+import { en } from "@/lib/i18n/en";
 
-export const metadata: Metadata = {
-  title: "Case Study: Domos El Tabo — Bookings on Autopilot | Francisco Dev",
-  description: "How a glamping business with 206K Instagram followers went from managing every booking by chat to guests booking, paying, and getting answers on their own — 24/7.",
-  alternates: {
-    canonical: '/en/case-study/domos-el-tabo',
-  },
-  openGraph: {
-    title: "Case Study: Domos El Tabo — Bookings on Autopilot",
-    description: "Direct booking engine, admin panel, and an AI WhatsApp assistant for a glamping business with 206K Instagram followers.",
-    url: 'https://franciscodev.cl/en/case-study/domos-el-tabo',
-    siteName: 'Francisco Dev',
-    type: "article",
-    locale: "en_US",
-    images: ['/proyectos/reserva-public.webp'],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Case Study: Domos El Tabo — Bookings on Autopilot',
-    description: 'Direct booking engine, admin panel, and an AI WhatsApp assistant for a glamping business with 206K Instagram followers.',
-    images: ['/proyectos/reserva-public.webp'],
-  },
-};
+export const metadata: Metadata = metadatosCasoDomos("en");
 
-export default function CaseStudyDomosPage() {
-  return <CaseStudyDomos />;
+/** Caso de estudio de Domos El Tabo, en inglés. */
+export default function CaseStudyDomosElTabo() {
+  return (
+    <CasoDeEstudio dict={en} idioma="en" textos={CASO_DOMOS.en} proyecto={PROYECTO_DOMOS} rutas={RUTAS_CASO_DOMOS} />
+  );
 }

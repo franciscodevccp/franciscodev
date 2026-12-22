@@ -1,17 +1,20 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "../globals.css";
+import "../diseno.css";
+import { clasesFuentes } from "../fuentes";
+import { URL_SITIO } from "@/lib/contacto";
+import { IMAGEN_COMPARTIR, datosNegocio } from "@/lib/buscadores";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+// Título y descripción: lo que se lee en el resultado de Google. Los de
+// openGraph y twitter van bajo la imagen cuando alguien comparte el enlace.
+const descripcionCompartir =
+  "Tiendas en línea, sistemas de reservas y paneles de administración. Ves la maqueta y el presupuesto antes de decidir.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://franciscodev.cl'),
-  title: "Francisco Dev | Software a Medida para Negocios de LATAM",
-  description: "Transformo el caos manual en control digital: tiendas online, sistemas administrativos y software a medida para negocios de toda Latinoamérica. Trabajo 100% remoto.",
-  keywords: ["software a medida", "tienda online", "sistema administrativo", "ERP", "aplicaciones web y móviles", "desarrollo de software LATAM", "trabajo remoto"],
+  metadataBase: new URL(URL_SITIO),
+  title: "Software a medida para negocios en Chile | Francisco Dev",
+  description:
+    "Construyo tiendas en línea, sistemas de reservas y paneles de administración a medida. Ves la maqueta y el presupuesto antes de decidir. Remoto, desde Chile.",
   authors: [{ name: "Francisco Dev" }],
   alternates: {
     canonical: '/',
@@ -22,36 +25,25 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Francisco Dev | Del Caos Manual al Control Digital",
-    description: "Tiendas online, sistemas administrativos y software a medida para negocios de toda Latinoamérica.",
-    url: 'https://franciscodev.cl',
+    title: "Francisco Dev | Software a medida para negocios",
+    description: descripcionCompartir,
+    url: URL_SITIO,
     siteName: 'Francisco Dev',
     type: "website",
-    locale: "es_419",
+    locale: "es_CL",
+    alternateLocale: ["en_US"],
+    images: [IMAGEN_COMPARTIR.es],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Francisco Dev | Software a Medida para Negocios de LATAM',
-    description: 'Tiendas online, sistemas administrativos y software a medida para negocios de toda Latinoamérica.',
+    title: "Francisco Dev | Software a medida para negocios",
+    description: descripcionCompartir,
+    images: [{ url: IMAGEN_COMPARTIR.es.url, alt: IMAGEN_COMPARTIR.es.alt }],
   },
 };
 
-// Schema.org JSON-LD para SEO
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  name: 'Francisco Dev',
-  description: 'Consultoría tecnológica y desarrollo de software a medida para empresas.',
-  url: 'https://franciscodev.cl',
-  telephone: '+56985541349',
-  address: {
-    '@type': 'PostalAddress',
-    addressCountry: 'CL',
-  },
-  areaServed: ['Chile', 'México', 'Colombia', 'Perú', 'Argentina', 'América Latina'],
-  serviceType: ['Tiendas online', 'Sistemas administrativos y ERP', 'Aplicaciones web y móviles', 'Software a medida'],
-  priceRange: '$$',
-};
+// Datos estructurados (schema.org) del negocio, en español
+const jsonLd = datosNegocio("es");
 
 export default function RootLayout({
   children,
@@ -59,14 +51,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="scroll-smooth">
+    <html lang="es" className={clasesFuentes}>
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body className="antialiased">
         {children}
       </body>
     </html>

@@ -1,18 +1,13 @@
 /**
- * Diccionario en inglés (/en), tomado de landing-en-copy.md (19-10-2026):
- * adaptación al mercado de EE. UU., no traducción literal. Donde el documento
- * no daba texto (CTA del FAQ, viñetas de algunos proyectos, encabezado del
- * stack) se tradujo espejando el español.
+ * Diccionario en inglés (/en): adaptación al mercado de EE. UU., no traducción
+ * literal. Mismas claves y mismo orden que el diccionario en español.
  */
-import { Fragment } from "react";
 import type { Dict } from "./types";
 
 export const en: Dict = {
   wa: {
     contact: "Hi Francisco, I saw your website and I'd like to know more about your services.",
     assessment: "Hi Francisco, I'd like a free assessment for my business.",
-    quote: "Hi Francisco, I'd like a quote for a project.",
-    project: "Hi Francisco, I have a project in mind and I'd like to discuss it.",
     sell: "Hi Francisco, I want to sell online: a store or sales site with integrated payments.",
     ops: "Hi Francisco, I want to organize and control my operation with an admin system.",
     software: "Hi Francisco, I need custom web and mobile software.",
@@ -21,243 +16,266 @@ export const en: Dict = {
     subject: "Software project — Francisco Dev",
     body: "Hi Francisco:\n\nAbout my project:\n- What I need:\n- My business / country:\n- Approximate timeline:\n",
   },
-  emailCta: "Send an Email",
-  nav: { cta: "Let's talk" },
+  emailCta: "Send an email",
+  nav: {
+    cta: "Let's talk",
+    proyectos: "Projects",
+    servicios: "Services",
+    proceso: "Process",
+    sobreMi: "About",
+    etiqueta: "Sections",
+    idiomas: "Language",
+    saltar: "Skip to content",
+  },
   hero: {
-    eyebrow: "Tech Consulting",
-    t1: "From ",
-    g1: "Manual Chaos",
-    t2: "to ",
-    g2: "Digital Control",
-    subtitle: (
-      <>
-        I help you sell online, run your operation in one place, and take your software to any device.
-        <span className="text-cyan-400 font-medium"> Technology that adapts to your business</span> — not the other way around.
-      </>
-    ),
-    ctaPrimary: "Get a Free Assessment",
-    ctaSecondary: "See Solutions",
-    alt: "Modern tech desk",
-  },
-  problem: {
-    eyebrow: "The Problem",
-    titleTop: "Does your desk",
-    titleRed: "look like this?",
-    subtitle: "Administrative chaos is costing you money, time, and opportunities. These problems are more common than you think:",
-    items: [
-      "Manual processes slowing down your operation",
-      "Data scattered across spreadsheets and disconnected tools",
-      "No real-time visibility to make decisions",
+    lineas: [
+      ["From manual", "chaos"],
+      ["to digital", "control."],
     ],
-    alt: "Cluttered desk with scattered paperwork",
+    ajusteTitular: 10.3,
+    ajusteTitularMovil: 20,
+    ajusteMano: 12.4,
+    mesa: {
+      etiqueta: "Example: five loose ends of a business, first scattered and then organized in one system",
+      manual: "Manual",
+      digital: "Digital",
+      cambiar: "Switch the example view",
+      pieManual: "Five loose ends, five different places.",
+      pieDigital: "The same five, in one place.",
+      columnas: ["Type", "Detail", "Status"],
+      nota: {
+        texto: "Call Mr. Lewis. Friday or Saturday?",
+        fila: { tipo: "Reminder", detalle: "Tom Lewis arrives Friday, March\u00a013", estado: "Confirmed" },
+      },
+      planilla: {
+        archivo: "bookings_FINAL_v3.xlsx",
+        columnas: ["Month", "Revenue"],
+        filas: [
+          ["January", "$9,800"],
+          ["February", "$11,050"],
+        ],
+        ultimoMes: "March",
+        error: "#REF!",
+        fila: { tipo: "Revenue", detalle: "March: $12,400", estado: "Auto-calculated" },
+      },
+      mensaje: {
+        titulo: "New message",
+        hace: "2 days ago",
+        texto: "Hi, do you have a cabin for Saturday?",
+        pendiente: "Not answered",
+        fila: { tipo: "Inquiry", detalle: "Cabin for Saturday the\u00a014th", estado: "Answered" },
+      },
+      comprobante: {
+        titulo: "RECEIPT",
+        detalle: "Transfer received",
+        fecha: "03/11 10:42 AM",
+        monto: "$400.00",
+        origen: "From: ****4821",
+        apunte: "from whom?",
+        fila: { tipo: "Payment", detalle: "$400 deposit, Rojas family", estado: "Matched" },
+      },
+      agenda: {
+        dia: "Saturday 14",
+        linea: "Cabin 3: Rojas",
+        choque: "Cabin 3: Muñoz??",
+        fila: { tipo: "Booking", detalle: "Cabin\u00a03, Saturday\u00a014: Rojas family", estado: "No double booking" },
+      },
+    },
+    entrada: "I build online stores, booking systems, and admin panels for businesses that have outgrown the spreadsheet.",
+    promesa: "The mockup and the quote are free.",
+    verProyectos: "See projects",
+    ctaPrimary: "Get a free assessment",
   },
-  process: {
-    eyebrow: "My Process",
-    t: "Technology That Adapts to",
-    g: " Your Business",
-    tagline: "Not the other way around.",
-    subtitle: "No generic templates. Every solution is designed from scratch, listening to how your business actually works and building exactly what you need.",
-    steps: [
+  proyectos: {
+    titulo: "Projects",
+    entrada:
+      "Systems and sites I designed, built, and shipped. Each one states where it stands: in use by the client, delivered, or built as a demo for a public tender.",
+    estado: "Status",
+    rubro: "Industry",
+    tamano: "Size",
+    hechoCon: "Built with",
+    otros: "More featured projects",
+    columnas: ["Project", "What it does", "Status", "Size"],
+    seAbreAparte: "opens in a new tab",
+  },
+  servicios: {
+    titulo: "Services",
+    entrada: "I start from how your business works today and build the system to fit it.",
+    columnas: ["Today", "With a custom system", "Includes"],
+    ejemplo: "Example",
+    consultar: "Ask on WhatsApp",
+    filas: [
       {
-        title: "Free Assessment",
-        description: "I listen to your real problem and pinpoint where you're losing time and money today.",
-        deliverable: "Summary of your main problem",
+        hoy: "“I take orders by message and track payments by hand.”",
+        nombre: "Sell online",
+        descripcion: "Stores and sales sites with integrated payments, ready to take orders and get you paid online.",
+        incluye: ["Catalog and shopping cart", "Online payments built in", "A store open 24 hours a day"],
+        ejemplo: "Entre Huevos y Quesos",
       },
       {
-        title: "Custom Design",
-        description: "I design how the solution will work. You get a visual mockup for FREE before paying a dime.",
-        deliverable: "Demo mockup + fixed quote",
+        hoy: "“My bookings and stock live in a spreadsheet.”",
+        nombre: "Organize and control your operation",
+        descripcion: "Admin, inventory, and booking systems that keep your whole operation in one place.",
+        incluye: ["Inventory and bookings", "Your whole operation centralized", "Real-time reports"],
+        ejemplo: "Domos El Tabo and Hotel de la Costa",
       },
       {
-        title: "Development",
-        description: "I build your solution with weekly progress updates in writing. No disappearing for weeks.",
-        deliverable: "System working at 100%",
-      },
-      {
-        title: "Onboarding & Support",
-        description: "I train you and your team, with how-to videos and initial support included.",
-        deliverable: "Guides + warranty",
+        hoy: "“In the field we write on paper and type it up later.”",
+        nombre: "Work from any device",
+        descripcion: "Web and mobile apps that work well on any screen: computer, tablet, or phone.",
+        incluye: ["Custom web and mobile", "Adapts to any screen", "Access from anywhere"],
+        ejemplo: "Innovautos",
       },
     ],
-    freeBadge: "FREE!",
-    noRiskBold: "Zero risk:",
-    noRiskRest: "you see the mockup before committing a single dollar",
-    cta: "Get My Free Assessment",
+    rubros: "Industries I've already worked in: tourism and hospitality, healthcare, food, automotive, and marketing.",
   },
-  services: {
-    eyebrow: "How I can help",
-    t: "Three Ways to",
-    g: " Grow Your Business",
-    subtitle: "Every solution is tailored to your operation. Technology that adapts to your business, not the other way around.",
-    cards: [
+  proceso: {
+    titulo: "Process",
+    entrada: "Four stages. The first two are free: you see the mockup and the quote before you decide.",
+    sinCosto: "Free",
+    recibes: "You get",
+    pasos: [
       {
-        title: "Sell Online",
-        description: "Stores and sales websites with integrated payments, ready to take orders and get you paid — no middlemen.",
-        features: ["Catalog and shopping cart", "Online payments built in", "Selling 24/7"],
+        titulo: "Assessment",
+        descripcion: "We talk through how you work today and I pinpoint where you're losing time and money.",
+        recibes: "A summary of your main problem",
+        sinCosto: true,
       },
       {
-        title: "Run Your Operation in One Place",
-        description: "Admin systems, inventory, bookings, and ERP — everything under control in a single dashboard.",
-        features: ["Inventory and bookings", "Your whole operation centralized", "Real-time reports"],
+        titulo: "Custom design",
+        descripcion: "I map out how the solution will work and show it to you as a mockup.",
+        recibes: "Mockup and fixed quote",
+        sinCosto: true,
       },
       {
-        title: "Software on Any Device",
-        description: "Web and mobile apps that look and work great on any screen, nothing extra to install.",
-        features: ["Custom web and mobile", "Adapts to any screen", "Access from anywhere"],
+        titulo: "Development",
+        descripcion: "I build the system and send you written progress updates every week.",
+        recibes: "The working system",
+        sinCosto: false,
+      },
+      {
+        titulo: "Onboarding and support",
+        descripcion: "I train your team, with how-to videos and initial support.",
+        recibes: "Guides and warranty",
+        sinCosto: false,
       },
     ],
-    sectorsLabel: "Sectors I've worked in",
-    sectors: ["Tourism & Hospitality", "Healthcare", "Automotive", "Retail", "Trades & Services", "Startups & Tech", "and more"],
-    cta: "Request a Quote",
   },
-  about: {
-    eyebrow: "About Me",
-    badge: "IT Consultant",
-    titlePre: "Hi, I'm ",
-    titleName: "Francisco",
-    p1: (
-      <>
-        More than a software developer, I&rsquo;m a <span className="text-slate-900 font-medium">consultant obsessed</span> with turning operational chaos into efficient, profitable digital solutions.
-      </>
-    ),
-    quote: "Technology that adapts to your business, not the other way around.",
-    paragraphs: [
-      <Fragment key="cookie-cutter">
-        I don&rsquo;t sell cookie-cutter software. I <span className="text-slate-900 font-medium">listen first and understand</span> the unique challenges of your organization — whether you run a restaurant, a hotel, a clinic, or an established company — before writing a single line of code.
-      </Fragment>,
-      <Fragment key="goal">
-        My end goal is simple: <span className="text-slate-900 font-medium">free you and your team</span> from repetitive manual work, so you can focus on what actually matters — <span className="gradient-text font-semibold">growing the business</span>.
-      </Fragment>,
-      <Fragment key="timezone">
-        <span className="text-slate-900 font-medium">Based in Chile, working in US time zones.</span> My workday overlaps with yours in real time (Eastern/Central) — you message me, I answer today, not tomorrow.
-      </Fragment>,
+  sobreMi: {
+    titulo: "About me",
+    lema: "Technology that adapts to your business, not the other way around.",
+    presentacion: [
+      "I'm Francisco, a software developer. I don't sell off-the-shelf software: before writing any code, I talk with you and your team to understand how you work today.",
+      "From there I design and build the system, so your team stops doing by hand what can be automated and has the business's information in one place.",
     ],
-    ctaWa: "Let's Chat",
-    ctaEmail: "Email Me",
-    alt: "Francisco — IT Consultant",
+    firma: "Francisco",
+    datosTitulo: "What working with me is like",
+    datos: [
+      {
+        etiqueta: "Who you talk to",
+        valor: "Directly with me",
+        detalle: "The person who answers you is the one who designs and builds your system.",
+      },
+      {
+        etiqueta: "Where",
+        valor: "In Chile, 100% remote",
+        detalle: "My workday overlaps with US Eastern and Central hours, so you get same-day answers.",
+      },
+      { etiqueta: "Progress", valor: "Every week", detalle: "Written updates, with short screen-recorded videos." },
+      {
+        etiqueta: "Agreement",
+        valor: "A contract first",
+        detalle: "In English, with a clear scope and milestone-based payments.",
+      },
+      {
+        etiqueta: "After delivery",
+        valor: "Warranty and support",
+        detalle: "If a technical bug shows up in that period, I fix it at no cost.",
+      },
+    ],
+    whatsapp: "Chat on WhatsApp",
+    correo: "Send an email",
   },
-  portfolio: {
-    eyebrow: "Real Projects",
-    t: "Project ",
-    g: "Portfolio",
-    subtitle: "Solutions shipped across different industries",
-    featuredBadge: "★ Featured Project",
-    igLabel: "@domoseltabo · 206K followers",
-    featured: {
-      badge: "Tourism",
-      alt: "Domos El Tabo — Booking System",
-      title: "Domos El Tabo",
-      lead: "Direct bookings, 24/7.",
-      rest: "Guests book and pay online on their own — no phone calls, no spreadsheets. Zero double bookings, and an AI WhatsApp assistant answering around the clock.",
-      bullets: [
-        "Online bookings and payments, no middlemen",
-        "Zero double bookings — calendar always up to date",
-        "Automated AI chat support, 24/7",
-      ],
-      chips: ["Next.js", "React", "TypeScript", "PostgreSQL", "Prisma", "WhatsApp API", "Cloudflare"],
-      liveCta: "See it live",
-      caseStudy: { label: "Read the full case study", href: "/en/case-study/domos-el-tabo" },
+  tecnologias: {
+    titulo: "Technology",
+    entrada:
+      "This is what the projects above are built with. The foundation is open source and widely used: it doesn't depend on licenses or on a single vendor.",
+    columnas: ["Part of the system", "What it does", "Tools"],
+    filas: {
+      pantallas: { parte: "Screens", paraQue: "What you see and use: websites, admin panels and mobile apps." },
+      servidor: { parte: "Server", paraQue: "The business rules: calculations, permissions and scheduled jobs." },
+      datos: { parte: "Data", paraQue: "Where the information is stored." },
+      conexiones: {
+        parte: "Connections",
+        paraQue: "Online payments, WhatsApp, email, invoicing and AI assistants.",
+      },
+      pruebas: {
+        parte: "Testing",
+        paraQue: "Automated checks so a change doesn't break what already works.",
+      },
+      publicacion: { parte: "Hosting", paraQue: "Where the system runs and how changes ship." },
     },
-    hotel: {
-      badge: "Hospitality",
-      title: "Hotel de la Costa",
-      lead: "The whole front desk on one screen.",
-      rest: "Staff manage bookings, rooms, and payments without loose spreadsheets or double entries.",
-      bullets: [
-        "Room availability at a glance",
-        "Payments and guest history in one place",
-        "Clear reports for decisions",
-      ],
-    },
-    ehq: {
-      badge: "Food & Retail",
-      devBadge: "In development",
-      title: "Entre Huevos y Quesos",
-      lead: "A catalog that's always open.",
-      rest: "Customers browse products and reach out instantly, without depending on social media alone.",
-      bullets: [
-        "Product catalog always within reach",
-        "Customers find you and contact you directly",
-        "A brand that looks professional",
-      ],
-    },
-    archiva: {
-      badge: "Cloud / SaaS",
-      title: "ArchivaCloud",
-      lead: "Share files without exposing your data.",
-      rest: "Upload and share heavy documents securely, with per-user access control and end-to-end encryption.",
-      bullets: [
-        "Share heavy files without risk",
-        "Per-user access control",
-        "Data encrypted end to end",
-      ],
-    },
-    data: {
-      badge: "Data / ETL",
-      title: "Data Cleaner",
-      lead: "Clean, reliable data.",
-      rest: "Turns messy spreadsheets into ready-to-use information — no errors, no duplicates.",
-      bullets: [
-        "No more duplicates and data errors",
-        "Validated, consistent information",
-        "Ready to export and decide",
-      ],
-    },
-    ctaQuestion: "Want to see your business here?",
-    cta: "Start My Project",
-    lightboxAlt: "Expanded project screenshot",
   },
-  stack: {
-    eyebrow: "Modern Technologies",
-    t: "Development ",
-    g: "Stack",
-    subtitle: "I work with the most current, battle-tested tools on the market",
-  },
-  faq: {
-    eyebrow: "Common Questions",
-    t: "Frequently Asked ",
-    g: "Questions",
-    subtitle: "The most common questions business owners ask before going digital",
+  preguntas: {
+    titulo: "Common questions",
+    entrada: "What I get asked most before a project starts.",
     items: [
       {
-        question: "Do I need to be tech-savvy to use what you build?",
-        answer: "No. My job is turning complex processes into simple screens. I design intuitive interfaces (think: your banking app) so you and your team can use them from day one.",
+        pregunta: "How much does a custom system cost?",
+        respuesta:
+          "It depends on what you need. The first two stages are free: we talk, I show you a mockup, and you get a fixed quote before you decide. If we go ahead, payments are milestone-based and set out in the contract.",
       },
       {
-        question: "Can I see my information from my phone, outside the office?",
-        answer: "Absolutely. Everything I build is responsive web technology. Check inventory, reports, or orders from your phone, tablet, or computer — anywhere, nothing to install.",
+        pregunta: "Do I need to be tech-savvy to use what you build?",
+        respuesta:
+          "No. My job is turning complex processes into simple screens, as easy to use as your banking app. I also train your team and leave how-to videos, so everyone can use it from day one.",
       },
       {
-        question: "Do you work with US businesses remotely?",
-        answer: "Yes. I work 100% remote with clients across the US and Latin America. Every project starts with a clear scope, an English contract, and milestone-based payments. You get weekly written progress updates and references on request. I invoice in USD.",
+        pregunta: "Can I see my information from my phone, outside the office?",
+        respuesta:
+          "Yes. What I build runs in the browser and adapts to any screen: you check inventory, reports, or orders from your phone, tablet, or computer, with nothing extra to install.",
       },
       {
-        question: "How do we communicate if we're in different countries?",
-        answer: "In writing, and fast. I work async-first: everything over chat and email, with short screen-recorded video updates (Loom) showing real progress — so every decision and commitment is documented, and nothing gets lost in a phone call. I'm based in Chile, which overlaps with US Eastern/Central business hours, so you get same-day responses.",
+        pregunta: "Do you work with US businesses remotely?",
+        respuesta:
+          "Yes. I work 100% remote with clients across the US and Latin America. Every project starts with a clear scope, an English contract, and milestone-based payments. You get weekly written progress updates and references on request. I invoice in USD.",
       },
       {
-        question: "What happens if something breaks after delivery?",
-        answer: "You're not left alone. Every project includes a warranty period and post-delivery support. If a technical bug shows up in that window, I fix it at no cost. Long-term support plans are also available.",
+        pregunta: "How do we communicate if we're in different countries?",
+        respuesta:
+          "In writing, and fast. I work async-first: everything goes over chat and email, with short screen-recorded videos (Loom) that show real progress. Every decision and commitment is documented, so nothing gets lost in a phone call. I'm based in Chile, which overlaps with US Eastern and Central business hours, so you get same-day responses.",
       },
       {
-        question: "Can I expense this for my business?",
-        answer: "Yes. Every project comes with a professional services invoice for consulting and development, so the investment is properly documented for your books.",
+        pregunta: "What happens if something breaks after delivery?",
+        respuesta:
+          "Every project includes a warranty period and post-delivery support. If a technical bug shows up in that window, I fix it at no cost. Long-term support plans are also available.",
+      },
+      {
+        pregunta: "Can I expense this for my business?",
+        respuesta:
+          "Yes. Every project comes with a professional services invoice for consulting and development, so the investment is properly documented for your books.",
       },
     ],
-    ctaQuestion: "Have another question?",
-    cta: "Ask me directly",
+    otra: {
+      titulo: "Have another question?",
+      texto: "Write to me and we'll talk it through.",
+      whatsapp: "Ask me on WhatsApp",
+      correo: "Send an email",
+    },
   },
-  footer: {
-    blurb: "Tech consulting and custom software for businesses ready to digitize their operations.",
-    remoteBrand: "Remote · US & Latin America",
-    helpTitle: "How I help",
-    helpLinks: ["Sell online", "Run your operation", "Custom software"],
-    contactTitle: "Contact",
-    remoteContact: "Remote · US & LATAM",
-    projectTitle: "Have a project?",
-    projectText: "Let's talk about digitizing your business.",
-    waCta: "Chat on WhatsApp",
-    emailCta: "Send an Email",
-    rights: "All rights reserved.",
+  pie: {
+    cierre: {
+      titulo: "Tell me how you work today.",
+      texto:
+        "The first conversation and the mockup are free: you see what your system would look like, and the quote, before you decide.",
+      correo: "Send an email",
+    },
+    descripcion: "Custom software for businesses. Remote, based in Chile.",
+    navTitulo: "Sections",
+    navEtiqueta: "Footer",
+    contactoTitulo: "Contact",
+    whatsapp: "WhatsApp",
+    correo: "Email",
+    derechos: "All rights reserved.",
   },
 };
