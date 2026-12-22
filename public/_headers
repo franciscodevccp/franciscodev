@@ -1,5 +1,9 @@
 # Encabezados que Cloudflare Pages agrega a las respuestas del sitio.
 # https://developers.cloudflare.com/pages/configuration/headers/
+#
+# La política de contenido deja pasar dos direcciones de Cloudflare: son las de
+# su analítica web (sin cookies), que está activada en el proyecto de Pages.
+# Si un día se apaga en el panel, se pueden quitar de script-src y connect-src.
 
 /*
   X-Frame-Options: DENY
@@ -7,7 +11,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors 'none'
 
 # Archivos con huella en el nombre: si su contenido cambia, cambia su
 # dirección, así que el navegador puede guardarlos un año sin volver a pedirlos.
