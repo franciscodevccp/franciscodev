@@ -1,6 +1,7 @@
 import type { Dict } from "@/lib/i18n/types";
-import { enlaceCorreo, enlaceWhatsApp } from "@/lib/contacto";
+import { enlaceWhatsApp } from "@/lib/contacto";
 import { Encabezado } from "@/components/sitio/encabezado";
+import { EnlaceCorreo } from "@/components/sitio/enlace-correo";
 import { IconoWhatsApp } from "@/components/sitio/icono-whatsapp";
 import { Pie } from "@/components/sitio/pie";
 import { Portada } from "@/components/inicio/portada";
@@ -28,14 +29,15 @@ export default function Landing({ dict, lang }: { dict: Dict; lang: "es" | "en" 
   const whatsappSoftware = enlaceWhatsApp(dict.wa.software);
 
   // Contacto por correo, con el asunto y el cuerpo ya escritos
-  const correoContacto = enlaceCorreo(dict.email.subject, dict.email.body);
+  const correo = { asunto: dict.email.subject, cuerpo: dict.email.body };
+  const enlaceTextoCorreo = (texto: string) => (
+    <EnlaceCorreo {...correo} className="enlace">
+      {texto}
+    </EnlaceCorreo>
+  );
 
   // Alternativa por correo junto al botón de WhatsApp (solo si el idioma la define: /en)
-  const alternativaCorreo = dict.emailCta ? (
-    <a href={correoContacto} className="enlace">
-      {dict.emailCta}
-    </a>
-  ) : null;
+  const alternativaCorreo = dict.emailCta ? enlaceTextoCorreo(dict.emailCta) : null;
 
   // La acción principal del sitio: va igual en la portada, al pie del proceso y en el cierre
   const botonAsesoria = (
@@ -122,9 +124,7 @@ export default function Landing({ dict, lang }: { dict: Dict; lang: "es" | "en" 
           acciones={
             <>
               {enlaceTextoWhatsApp(dict.sobreMi.whatsapp)}
-              <a href={correoContacto} className="enlace">
-                {dict.sobreMi.correo}
-              </a>
+              {enlaceTextoCorreo(dict.sobreMi.correo)}
             </>
           }
         />
@@ -136,9 +136,7 @@ export default function Landing({ dict, lang }: { dict: Dict; lang: "es" | "en" 
           acciones={
             <>
               {enlaceTextoWhatsApp(dict.preguntas.otra.whatsapp)}
-              <a href={correoContacto} className="enlace">
-                {dict.preguntas.otra.correo}
-              </a>
+              {enlaceTextoCorreo(dict.preguntas.otra.correo)}
             </>
           }
         />
@@ -150,9 +148,7 @@ export default function Landing({ dict, lang }: { dict: Dict; lang: "es" | "en" 
         acciones={
           <>
             {botonAsesoria}
-            <a href={correoContacto} className="enlace">
-              {dict.pie.cierre.correo}
-            </a>
+            {enlaceTextoCorreo(dict.pie.cierre.correo)}
           </>
         }
         enlaces={[
@@ -161,7 +157,7 @@ export default function Landing({ dict, lang }: { dict: Dict; lang: "es" | "en" 
           { texto: dict.preguntas.titulo, href: "#preguntas" },
         ]}
         hrefWhatsApp={whatsappContacto}
-        hrefCorreo={correoContacto}
+        correo={correo}
         aviso={dict.proyectos.seAbreAparte}
       />
     </>

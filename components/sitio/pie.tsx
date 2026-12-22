@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { Dict } from "@/lib/i18n/types";
 import { CORREO, TELEFONO_VISIBLE } from "@/lib/contacto";
 import type { EnlaceNav } from "./encabezado";
+import { EnlaceCorreo } from "./enlace-correo";
 
 interface Props {
   textos: Dict["pie"];
@@ -16,13 +17,15 @@ interface Props {
   acciones: ReactNode;
   enlaces: EnlaceNav[];
   hrefWhatsApp: string;
-  hrefCorreo: string;
+  /** Asunto y cuerpo con que se abre el correo. */
+  correo: { asunto: string; cuerpo: string };
   /** Aviso para lectores de pantalla en los enlaces que abren otra pestaña. */
   aviso: string;
 }
 
-export function Pie({ textos, inicio, acciones, enlaces, hrefWhatsApp, hrefCorreo, aviso }: Props) {
-  // El correo es largo: se le marca dónde puede cortarse si no cabe en una línea
+export function Pie({ textos, inicio, acciones, enlaces, hrefWhatsApp, correo, aviso }: Props) {
+  // El correo es largo: se le marca dónde puede cortarse si no cabe en una línea.
+  // Al ir en dos partes, tampoco queda escrito de corrido en los datos de la página.
   const [usuario, dominio] = CORREO.split("@");
 
   return (
@@ -72,10 +75,10 @@ export function Pie({ textos, inicio, acciones, enlaces, hrefWhatsApp, hrefCorre
               <div>
                 <dt>{textos.correo}</dt>
                 <dd>
-                  <a href={hrefCorreo}>
+                  <EnlaceCorreo {...correo}>
                     {usuario}
                     <wbr />@{dominio}
-                  </a>
+                  </EnlaceCorreo>
                 </dd>
               </div>
             </dl>

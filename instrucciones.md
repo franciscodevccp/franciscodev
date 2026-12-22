@@ -10,6 +10,7 @@ Portafolio y sitio de servicios de Francisco Dev: software a medida para negocio
 * **Estilos:** CSS propio en `app/diseno.css`. De Tailwind solo se usa su hoja de base (`app/globals.css`); no se escriben clases de utilidad en los componentes.
 * **Íconos:** Lucide React. El de WhatsApp es el original (`components/sitio/icono-whatsapp.tsx`).
 * **Publicación:** Cloudflare Pages construye y publica la rama `main` en franciscodev.cl. Las demás ramas generan una dirección de prueba.
+* **Lo que cambia en el dominio real:** en franciscodev.cl Cloudflare cifra los enlaces de correo y agrega su script para descifrarlos, antepone su bloque al `robots.txt` y suma la analítica web. Nada de eso pasa en la dirección de prueba, así que un cambio que toque el correo, los scripts o la política de contenido se revisa también en producción.
 
 ## 3. Estructura
 * `app/(es)` y `app/(en)`: un layout raíz por idioma (cambian `lang`, los metadatos y los datos estructurados).
@@ -17,6 +18,7 @@ Portafolio y sitio de servicios de Francisco Dev: software a medida para negocio
 * `components/landing.tsx` arma la portada con las secciones de `components/inicio/`. `components/caso/` es la página de un caso de estudio. `components/sitio/` tiene lo compartido: barra superior, pie y piezas de proyecto.
 * Textos: `lib/i18n/es.tsx` y `lib/i18n/en.tsx`, con el mismo tipo (`Dict`). Los componentes son los mismos para ambos idiomas.
 * Proyectos: `lib/proyectos/datos.ts`. Casos de estudio: `lib/casos/`. Datos de contacto: `lib/contacto.ts`.
+* Los enlaces de correo se escriben con `components/sitio/enlace-correo.tsx` y no con un `<a href="mailto:">` directo: así la dirección no queda escrita en los datos del HTML.
 * `public/_headers`: encabezados que Cloudflare Pages agrega (seguridad y caché).
 
 ## 4. Reglas de diseño

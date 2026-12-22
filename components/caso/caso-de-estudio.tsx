@@ -8,10 +8,11 @@
  */
 import Link from "next/link";
 import type { Dict } from "@/lib/i18n/types";
-import { enlaceCorreo, enlaceWhatsApp } from "@/lib/contacto";
+import { enlaceWhatsApp } from "@/lib/contacto";
 import type { TextosCaso } from "@/lib/casos/tipos";
 import type { Idioma, Proyecto } from "@/lib/proyectos/tipos";
 import { Encabezado } from "@/components/sitio/encabezado";
+import { EnlaceCorreo } from "@/components/sitio/enlace-correo";
 import { IconoWhatsApp } from "@/components/sitio/icono-whatsapp";
 import { Pie } from "@/components/sitio/pie";
 import { EnlaceExterno, EtiquetaEstado, ImagenCaptura } from "@/components/sitio/proyecto";
@@ -40,7 +41,7 @@ export function CasoDeEstudio({ dict, idioma, textos, proyecto, rutas }: Props) 
   const whatsappContacto = enlaceWhatsApp(dict.wa.contact);
   // Quien escribe desde aquí ya dice de qué caso viene
   const whatsappAsesoria = enlaceWhatsApp(textos.whatsapp);
-  const correoContacto = enlaceCorreo(dict.email.subject, dict.email.body);
+  const correo = { asunto: dict.email.subject, cuerpo: dict.email.body };
 
   const secciones = [
     { texto: dict.nav.proyectos, href: enPortada("proyectos") },
@@ -243,9 +244,9 @@ export function CasoDeEstudio({ dict, idioma, textos, proyecto, rutas }: Props) 
               <IconoWhatsApp size={20} />
               {dict.hero.ctaPrimary}
             </a>
-            <a href={correoContacto} className="enlace">
+            <EnlaceCorreo {...correo} className="enlace">
               {dict.pie.cierre.correo}
-            </a>
+            </EnlaceCorreo>
           </>
         }
         enlaces={[
@@ -254,7 +255,7 @@ export function CasoDeEstudio({ dict, idioma, textos, proyecto, rutas }: Props) 
           { texto: dict.preguntas.titulo, href: enPortada("preguntas") },
         ]}
         hrefWhatsApp={whatsappContacto}
-        hrefCorreo={correoContacto}
+        correo={correo}
         aviso={dict.proyectos.seAbreAparte}
       />
     </>
